@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>உங்கள் உரிமை</title>
+<meta name="description" content="தமிழ்நாட்டில் உங்களுக்குப் பொருந்தும் மாநில, மத்திய அரசுத் திட்டங்களைக் கண்டறியுங்கள். Find government welfare schemes in Tamil Nadu that fit your situation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071d22);--ink:light-dark(#10282d,#e8f4f4);--dim:light-dark(#4b6469,#a3bfc3);--peacock:light-dark(#005f6e,#00424d);--soft:light-dark(#e3f3f3,#0e2f36);--line:light-dark(#b9d3d5,#2a5059);--pink:light-dark(#c91f5b,#ff7ba5);--pinkbg:light-dark(#fde6ee,#45192b);--link:light-dark(#005f6e,#7fd6df)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Anek Tamil","Noto Sans Tamil",Latha,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1{font-size:clamp(32px,6vw,50px);line-height:1.12;font-weight:700}h2{font-size:26px;line-height:1.2}h3{font-size:20px;line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+a{color:var(--link)}.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--peacock);color:#fff;position:relative;overflow:hidden}
+header svg{position:absolute;right:-50px;top:-40px;width:min(420px,75vw);opacity:.28}
+header .wrap{position:relative;padding-block:18px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;font-size:15px}
+.brand{display:block;font-size:24px;line-height:1.2}
+#lang{background:#fff;color:#005f6e;border:0;border-radius:22px;padding:4px 20px;font-weight:600;flex:none}
+header p{max-width:620px;margin-top:10px;font-size:18px}
+</style>
+<header>
+<svg viewBox="0 0 400 400" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true" id="kolam"></svg>
+<div class="wrap">
+<div class="top"><span><b class="brand" data-en="Ungal Urimai">உங்கள் உரிமை</b><span data-en="Independent project. Not a government website.">தனியார் முயற்சி. இது அரசு இணையதளம் அல்ல.</span></span><button id="lang" type="button">English</button></div>
+<h1 data-en="Which schemes are meant for you?">உங்களுக்கான அரசுத் திட்டங்கள் எவை?</h1>
+<p data-en="Tell us your situation. We compare it with Tamil Nadu and central government schemes. What you enter stays on this page.">உங்கள் நிலையைச் சொல்லுங்கள். தமிழ்நாடு, மத்திய அரசுத் திட்டங்களுடன் ஒப்பிட்டுக் காட்டுகிறோம். நீங்கள் தரும் விவரம் இந்தப் பக்கத்தை விட்டு வெளியே போகாது.</p>
+</div>
+</header>
+<style>
+main{display:grid;gap:36px;padding-block:28px 96px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+form{display:grid;gap:20px}
+.say{background:var(--soft);border-radius:14px;padding:16px;display:grid;gap:10px}
+label,legend{font-weight:600}
+textarea,input,select{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 12px;min-height:46px;font-size:17px}
+textarea{min-height:92px;resize:vertical}
+.go{background:var(--peacock);color:#fff;border:0;border-radius:10px;font-weight:600;padding:8px 20px}
+.quiet{background:none;border:1.5px solid var(--line);border-radius:10px;padding:6px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.two>div{display:grid;gap:4px;align-content:end}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 13px;text-align:start;line-height:1.3}
+.chips button[aria-pressed=true]{background:var(--pinkbg);border-color:var(--pink);font-weight:600}
+.chips button[aria-pressed=true]::before{content:"✓ "}
+small,.dim{color:var(--dim);font-size:15px}
+</style>
+<div class="wrap"><main>
+<p class="dim" style="border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:18px" data-en="Test version. This is not a government website. Confirm with the office before you apply or spend money.">சோதனைப் பதிப்பு. இது அரசு இணையதளம் அல்ல. விண்ணப்பிக்கும் முன்பும் பணம் செலவிடும் முன்பும் அலுவலகத்தில் உறுதிசெய்யுங்கள்.</p>
+<form id="f" autocomplete="off">
+<div class="say">
+<label for="text" data-en="Describe your situation in Tamil or English">உங்கள் நிலையைத் தமிழிலோ ஆங்கிலத்திலோ எழுதுங்கள்</label>
+<textarea id="text"></textarea>
+<div class="row"><button class="go" type="submit" data-en="Fill in from this">இதிலிருந்து நிரப்பு</button><small data-en="Or use the mic on your keyboard">கீபோர்டில் உள்ள மைக்கிலும் பேசலாம்</small></div>
+<p id="heard" class="dim" role="status"></p>
+</div>
+<div><p class="dim" style="margin-bottom:8px" data-en="Try an example (sample people)">எடுத்துக்காட்டுகள் (கற்பனை நபர்கள்)</p><div class="row" id="eg"></div></div>
+<div class="two">
+<div><label for="age" data-en="Age">வயது</label><input id="age" type="number" inputmode="numeric" min="0" max="120"></div>
+<div><label for="sex" data-en="Gender">பாலினம்</label><select id="sex"></select></div>
+<div><label for="inc" data-en="Family income per year">குடும்ப ஆண்டு வருமானம்</label><select id="inc"></select></div>
+<div><label for="com" data-en="Community (optional)">சமூகப் பிரிவு (விருப்பம்)</label><select id="com"></select></div>
+<div><label for="edu" data-en="Studying now?">இப்போது படிப்பவரா?</label><select id="edu"></select></div>
+<div><label for="dis" data-en="Disability certificate">மாற்றுத்திறன் சான்று</label><select id="dis"></select></div>
+</div>
+<div id="tags" style="display:grid;gap:20px"></div>
+<div><button class="quiet" id="clear" type="button" data-en="Clear everything">அனைத்தையும் அழி</button></div>
+</form>
+<style>
+#res{display:grid;gap:18px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end}
+#res article{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.amt{font-size:23px;font-weight:700;color:var(--pink);line-height:1.2}
+.gov{font-size:14px;font-weight:600;padding:2px 10px;border-radius:6px;background:var(--soft)}
+.gov.C{background:var(--peacock);color:#fff}
+.shut{background:var(--pinkbg);color:var(--pink)}
+.cond{list-style:none;padding:0;display:grid;gap:3px;font-size:16px}
+.cond li{padding-inline-start:26px;position:relative}.cond li::before{position:absolute;left:0;font-weight:700;content:"✓";color:var(--link)}
+.cond .ask{font-weight:600}.cond .ask::before{content:"?";color:var(--pink)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--link)}
+summary::before{content:"+";width:22px;font-size:22px}details[open]>summary::before{content:"−"}
+details p,details ul{margin-bottom:10px}details ul{padding-inline-start:22px}
+.group{padding-top:8px}
+#care{background:var(--pinkbg);border:2px solid var(--pink);border-radius:14px;padding:16px 18px;display:grid;gap:6px}
+#more{background:var(--pinkbg);border-radius:14px;padding:16px 18px;display:grid;gap:8px}#more a{line-height:44px}
+.fold{display:grid;gap:18px}
+#docs{background:var(--soft);border-radius:14px;padding:16px 18px}
+#docs ul{list-style:none;padding:0;margin-top:8px;display:grid;gap:4px}
+#docs label{font-weight:400;display:flex;gap:10px;align-items:center;min-height:44px}#docs input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--pink)}
+.jump{position:fixed;inset:auto 0 0;background:var(--pink);color:light-dark(#fff,#2a0714);text-align:center;font-weight:700;padding:13px;text-decoration:none}
+@media(min-width:900px){.jump{display:none}}
+footer{background:var(--peacock);color:#fff;padding-block:30px 80px}footer .wrap{display:grid;gap:12px}footer p{max-width:760px}
+</style>
+<section id="res" aria-live="off"></section>
+</main></div>
+<style>
+#dir{border-top:1.5px solid var(--line);padding-block:32px 40px;display:grid;gap:14px}
+.find{display:grid;gap:12px}@media(min-width:700px){.find{grid-template-columns:2fr 1fr}}
+.find>div{display:grid;gap:4px}
+#rows{list-style:none;padding:0;margin:0;display:grid;gap:0 28px}@media(min-width:800px){#rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.item{border-top:1px solid var(--line);padding-block:12px}.item b{display:block;line-height:1.35}.item p{margin-block:2px}
+.item small a{display:inline-block;padding-block:6px}
+</style>
+<section id="dir" class="wrap">
+<h2 data-en="Search the full list">முழுப் பட்டியலில் தேடுங்கள்</h2>
+<p class="dim" data-en="Mostly from state and central government documents; those from other websites are marked. Several are from earlier years, so ask the office whether a scheme still runs and what it pays now.">பெரும்பாலும் மாநில, மத்திய அரசு ஆவணங்களிலிருந்து; பிற தளங்களிலிருந்து எடுத்தவை குறிக்கப்பட்டுள்ளன. சில முந்தைய ஆண்டு ஆவணங்கள்; திட்டம் இப்போதும் உள்ளதா, தொகை எவ்வளவு என்று அலுவலகத்தில் கேளுங்கள்.</p>
+<div class="find"><div><label for="q" data-en="Scheme name or word">திட்டத்தின் பெயர் அல்லது ஒரு சொல்</label><input id="q" type="search"></div>
+<div><label for="dep" data-en="Department">துறை</label><select id="dep"></select></div></div>
+<p id="cnt" role="status" class="dim"></p>
+<ul id="rows"></ul>
+<div><button type="button" class="quiet" id="moreb"></button></div>
+</section>
+<a class="jump" href="#res" id="jump"></a>
+<footer><div class="wrap">
+<h2 data-en="Before you apply">விண்ணப்பிக்கும் முன்</h2>
+<p data-en="A match here is a guide, not an approval. The office decides after checking your papers. Rules and amounts change, so confirm at the office or an e-Sevai centre.">இங்கே பொருந்துவது வழிகாட்டுதல் மட்டுமே, ஒப்புதல் அல்ல. ஆவணங்களைச் சரிபார்த்து அலுவலகமே முடிவு செய்யும். விதிகளும் தொகைகளும் மாறலாம்; அலுவலகத்திலோ இ-சேவை மையத்திலோ உறுதிசெய்யுங்கள்.</p>
+<p data-en="Child in need of help: 1098. Women's helpline: 181.">குழந்தைகளுக்கான உதவி எண்: 1098. பெண்களுக்கான உதவி எண்: 181.</p>
+<p data-en="Scheme details compiled 28 December 2026.">திட்ட விவரங்கள் தொகுக்கப்பட்ட நாள்: 28 டிசம்பர் 2026.</p>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+let L=0;                       // 0 Tamil, 1 English
+const T=x=>x[L];
+const blank=()=>({age:'',sex:'',inc:'',com:'',edu:'',dis:'',t:[]});
+let p=blank(),text='',heard=null,ticks={};
+
+/* ---------- form options ---------- */
+const NA=['','தெரியாது / சொல்லவில்லை','Not sure / skip'];
+const OPT={
+ sex:[NA,['f','பெண்','Female'],['m','ஆண்','Male'],['t','திருநர்','Transgender']],
+ inc:[NA,['72000','₹72,000 வரை','Up to ₹72,000'],['96000','₹72,001 – ₹96,000','₹72,001 – ₹96,000'],['120000','₹96,001 – ₹1.2 லட்சம்','₹96,001 – ₹1.2 lakh'],['250000','₹1.2 – ₹2.5 லட்சம்','₹1.2 – ₹2.5 lakh'],['9999999','₹2.5 லட்சத்துக்கு மேல்','Above ₹2.5 lakh']],
+ com:[NA,['sc','ஆதிதிராவிடர் / பழங்குடியினர் (SC/ST)','SC / ST'],['bc','BC / MBC / DNC','BC / MBC / DNC'],['oc','மற்றவர்','Other']],
+ edu:[['','இல்லை','No'],['s','பள்ளி','School'],['c','கல்லூரி / டிப்ளமோ / ஐடிஐ','College / diploma / ITI']],
+ dis:[['','இல்லை','None'],['40','40% – 74%','40% – 74%'],['75','75% – 79%','75% – 79%'],['80','80% அல்லது அதற்கு மேல்','80% or more']]
+};
+const TAGS=[
+ [['குடும்ப நிலை','Family'],[
+  ['widow','கணவரை இழந்தவர்','Widow'],['left','கணவரால் கைவிடப்பட்டவர் / விவாகரத்து','Deserted or divorced wife'],['single','திருமணமாகாத பெண்','Unmarried woman'],
+  ['kids','18 வயதுக்குட்பட்ட குழந்தை / தம்பி தங்கையை வளர்ப்பவர்','Raising a child or sibling under 18'],['preg','கர்ப்பிணி','Pregnant'],['exs','முன்னாள் படைவீரர் குடும்பம்','Ex-serviceman’s family'],['mino','சிறுபான்மையினர் (விருப்பம்)','Religious minority (optional)'],['bread','குடும்பத்தின் முக்கிய வருமானதாரர் இறந்துவிட்டார்','Main earner of the family has died']]],
+ [['பெற்றோர் நிலை','Parents'],[
+  ['orphan','தாய், தந்தை இருவரும் இல்லை','Lost both parents'],['one','பெற்றோரில் ஒருவர் இல்லை','Lost one parent'],['gone','உயிருடன் உள்ள பெற்றோர் கைவிட்டார்','Living parent has left'],['unable','பெற்றோர் குடிப்பழக்கம் போன்றவற்றால் கவனிக்க இயலாத நிலை','Parent unable to care for the family, such as through addiction'],['ill','பெற்றோர் கடும் நோயில் / மாற்றுத்திறனாளி / சிறையில்','Parent seriously ill, disabled or in prison']]],
+ [['பெண் குழந்தை','Girl child'],[
+  ['girl','10 வயதுக்குட்பட்ட பெண் குழந்தை உண்டு','Has a girl under 10'],['girls','ஒன்று அல்லது இரண்டு பெண் குழந்தைகள் மட்டும்','Only one or two girls, no boys'],['wed','பெண்ணின் திருமணம் நடக்க உள்ளது','A daughter / girl is about to marry']]],
+ [['கல்வி','Education'],[
+  ['dcol','மகள் / தங்கை கல்லூரியில் படிக்கிறார்','Daughter or sister in college'],['scol','மகன் / தம்பி கல்லூரியில் படிக்கிறார்','Son or brother in college'],
+  ['first','குடும்பத்தில் முதல் பட்டதாரி','First graduate in the family'],['govt','6–12 வகுப்பு அரசுப் பள்ளி / உதவிபெறும் தமிழ்வழிப் பள்ளி','Classes 6–12 in a govt school or aided Tamil-medium school']]],
+ [['வீடு','Home'],[
+  ['hut','குடிசை / மண் வீட்டில் வசிப்பவர்','Lives in a hut or mud house'],['nogas','வீட்டில் எரிவாயு இணைப்பு இல்லை','No LPG connection at home']]],
+ [['வாழ்வாதாரம்','Livelihood'],[
+  ['poor','வருமானமோ ஆதரவோ இல்லை','No income or support'],['farm','சொந்த நிலம் உள்ள விவசாயி','Farmer with own land'],['lab','நிலமற்ற விவசாயத் தொழிலாளி','Landless farm labourer'],['con','கட்டுமானத் தொழிலாளி','Construction worker'],['unorg','ஓட்டுநர், தையல், வீட்டுவேலை போன்ற அமைப்புசாராத் தொழிலாளி','Driver, tailor, domestic or other informal worker'],['vend','சாலையோர வியாபாரி','Street vendor'],['art','கைவினைஞர் (தச்சர், கொல்லர், குயவர், முடிதிருத்துநர் போன்றோர்)','Traditional craftsperson (carpenter, blacksmith, potter, barber and others)'],['fish','மீனவர் குடும்பம்','Fishing family'],['nrt','குடும்பத்தில் ஒருவர் வெளிநாட்டில் / வெளிமாநிலத்தில் வேலை','Family member works abroad or in another state'],['ref','இலங்கைத் தமிழர் முகாமில் வசிப்பவர்','Lives in a Sri Lankan Tamil camp'],['weav','நெசவாளர்','Weaver'],['san','தூய்மைப் பணியாளர்','Sanitation worker'],['job','வேலை தேடுபவர்','Looking for work'],['biz','சொந்தத் தொழில் தொடங்க விருப்பம்','Wants to start a business']]]
+];
+const TN=Object.fromEntries(TAGS.flatMap(g=>g[1]).map(([k,...n])=>[k,n]));
+
+/* ---------- documents and offices ---------- */
+const D={aad:['ஆதார் அட்டை','Aadhaar card'],rat:['குடும்ப அட்டை (ஸ்மார்ட் கார்டு)','Ration (smart) card'],bank:['வங்கிக் கணக்குப் புத்தகம்','Bank passbook'],photo:['பாஸ்போர்ட் அளவு புகைப்படம்','Passport-size photo'],inc:['வருமானச் சான்றிதழ்','Income certificate'],com:['சாதிச் சான்றிதழ்','Community certificate'],death:['இறப்புச் சான்றிதழ்','Death certificate'],birth:['பிறப்புச் சான்றிதழ் / வயதுச் சான்று','Birth certificate or age proof'],dis:['மாற்றுத்திறனாளி அடையாள அட்டை','Disability ID card'],mark:['மதிப்பெண் பட்டியல், மாற்றுச் சான்றிதழ்','Mark sheets and transfer certificate'],fg:['முதல் பட்டதாரி சான்றிதழ்','First graduate certificate'],wid:['ஆதரவற்ற விதவைச் சான்றிதழ்','Destitute widow certificate'],sep:['விவாகரத்து / கைவிடப்பட்டதற்கான சான்று','Proof of divorce or desertion'],bona:['கல்லூரி / பள்ளி பயிலும் சான்று','Bonafide certificate from school or college'],med:['பெற்றோரின் மருத்துவச் சான்று அல்லது சிறைச் சான்று (பொருந்தினால்)','Parent’s medical or prison record, if it applies'],plan:['தொழில் திட்ட அறிக்கை','Business project report'],land:['நில ஆவணம் (பட்டா)','Land record (patta)'],work:['தொழிலாளர் என்பதற்கான சான்று','Proof of your work'],vc:['விற்பனைச் சான்று அல்லது பரிந்துரைக் கடிதம்','Vending certificate or recommendation letter'],inv:['திருமண அழைப்பிதழ்','Marriage invitation']};
+const O={eb:['உங்கள் பகுதி மின்வாரியப் பிரிவு அலுவலகம்; பெரும்பாலும் விண்ணப்பம் தேவையில்லை','Your local electricity section office'],dcpu:['மாவட்டக் குழந்தைகள் பாதுகாப்பு அலகு (DCPU), மாவட்ட ஆட்சியர் அலுவலகம்','District Child Protection Unit (DCPU), Collectorate'],sevai:['இ-சேவை மையம் அல்லது இணையவழி; வட்டாட்சியர் அலுவலகம் ஒப்புதல் தரும்','e-Sevai centre or online; the Taluk office sanctions it'],coll:['உங்கள் கல்லூரி அலுவலகம் மூலம்','Through your college office'],dswo:['மாவட்ட சமூக நல அலுவலர்','District Social Welfare Officer'],dd:['மாவட்ட மாற்றுத்திறனாளிகள் நல அலுவலர்','District Differently Abled Welfare Officer'],phc:['கிராம / நகர சுகாதார செவிலியர், ஆரம்ப சுகாதார நிலையம் அல்லது PICME இணையதளம்','Village or urban health nurse, PHC, or the PICME website'],ins:['மாவட்ட ஆட்சியர் அலுவலகத்தில் உள்ள காப்பீட்டுத் திட்டப் பதிவு மையம்','Insurance scheme enrolment centre at the Collectorate'],emp:['மாவட்ட வேலைவாய்ப்பு மையம்','District Employment Centre'],dic:['இணையவழி; மாவட்டத் தொழில் மையம்','Online; District Industries Centre'],tal:['வட்டாட்சியர் அலுவலகம்','Taluk office'],bus:['விண்ணப்பம் தேவையில்லை; நடத்துநரிடம் கட்டணமில்லாச் சீட்டு பெறுங்கள்','No application; ask the conductor for the zero-fare ticket'],post:['அஞ்சலகம் அல்லது வங்கி','Post office or bank'],lab:['தொழிலாளர் உதவி ஆணையர் (சமூக பாதுகாப்புத் திட்டம்) அலுவலகம் அல்லது இணையவழி','Assistant Commissioner of Labour (Social Security Scheme) or online'],sch:['பள்ளித் தலைமை ஆசிரியர்','The school headmaster'],nsp:['தேசியக் கல்வி உதவித்தொகை இணையதளம் (NSP)','National Scholarship Portal (NSP)'],dad:['மாவட்ட ஆதிதிராவிடர், பழங்குடியினர் நல அலுவலர் அல்லது தாட்கோ','District Adi Dravidar and Tribal Welfare Officer or TAHDCO'],dbc:['மாவட்ட பிற்படுத்தப்பட்டோர், சிறுபான்மையினர் நல அலுவலர்','District Backward Classes and Minorities Welfare Officer'],fis:['மீன்வளத் துறை உதவி இயக்குநர்','Assistant Director of Fisheries'],htx:['கைத்தறித் துறை உதவி இயக்குநர்','Assistant Director of Handlooms'],exw:['மாவட்ட முன்னாள் படைவீரர் நல அலுவலகம்','District Ex-Servicemen’s Welfare Office'],tmp:['அருகிலுள்ள அறநிலையத் துறைக் கோயில் அலுவலகம்','Office of a nearby HR&CE temple'],vet:['கால்நடை மருந்தகம் அல்லது ஒன்றிய அலுவலகம்','Veterinary dispensary or Block office'],awc:['அருகிலுள்ள அங்கன்வாடி மையம்','Nearest Anganwadi centre'],uhb:['நகர்ப்புற வாழ்விட மேம்பாட்டு வாரியம் அல்லது நகராட்சி','Urban Habitat Development Board or municipality'],agr:['வட்டார வேளாண்மை / தோட்டக்கலை அலுவலகம்','Block agriculture or horticulture office'],bk:['உங்கள் வங்கி அல்லது அஞ்சலகம்','Your bank or post office'],ulb:['மாநகராட்சி / நகராட்சி அலுவலகம்','Corporation or municipality office'],gas:['அருகிலுள்ள எரிவாயு விநியோகஸ்தர்','Nearest LPG distributor'],bdo:['ஊராட்சி ஒன்றிய அலுவலகம் (BDO)','Block Development Office'],pmk:['இணையவழி அல்லது பொதுச் சேவை மையம்','Online or a Common Service Centre']};
+const CH='https://cms.tn.gov.in/cms_migrated/document/docfiles/swwe_e_cc_2024_25.pdf',DB='https://cms.tn.gov.in/cms_migrated/document/docfiles/wdap_e_pb_2024_25.pdf',CRA='https://cra.tn.gov.in/about_schemes.php',HW='https://www.herworkcircle.com/schemes/tamil-nadu',ES='https://www.tnesevai.tn.gov.in/';
+
+const REV='https://cms.tn.gov.in/cms_migrated/document/docfiles/revenue_e_pn_2024_25.Pdf',SED='https://cms.tn.gov.in/cms_migrated/document/docfiles/schedu_e_pn_2025_26.pdf',HED='https://cms.tn.gov.in/cms_migrated/document/docfiles/hedu_e_pn_2025_26.pdf',LAB='https://labour.tn.gov.in/pdf/policy_note_lwsd_e_pn_2025_26.pdf',ADW='https://cms.tn.gov.in/cms_migrated/document/docfiles/adtw_e_cc_2024_25.pdf',BCW='https://www.bcw.tn.gov.in/files/9--CITIZEN%20CHART-BC-MBC-2026-27--E.pdf',DCC='https://scd.tn.gov.in/pdf/wda_e_cc_2023_24.pdf',FIS='https://fisheries.tn.gov.in/includes/assets/pdf/Start-A-Business/Welfare_Schemes.pdf',HHT='https://kygcms.tn.gov.in/cms_migrated/document/docfiles/hhtk_e_cc_2021_22.pdf',EXW='https://exwel.tn.gov.in/index/allschemes.php',HRC='https://cms.tn.gov.in/cms_migrated/document/docfiles/hrce_e_pn_2024_25.pdf',HFW='https://cms.tn.gov.in/cms_migrated/document/docfiles/hfw_e_pn_2024_25.pdf',UHB='https://kygcms.tn.gov.in/cms_migrated/document/docfiles/tnuhdb_e_pn_2024_25.pdf',AGR='https://kygcms.tn.gov.in/cms_migrated/document/docfiles/agri_e_cc_2023_24.pdf',NS='https://scholarships.gov.in/',PRG='https://www.mapsofindia.com/my-india/government/top-government-schemes-for-students-in-2026',NSPT='https://utkarsh.com/current-affairs/national/education/national-scholarship-portal-nsp-202627-list-of-schemes-eligibility-important-dates-and-how-to-apply-online';
+
+/* ---------- rule helpers: true = met, false = not met, null = must ask ---------- */
+const h=k=>p.t.includes(k);
+const age=(a,b=200)=>p.age===''?null:+p.age>=a&&+p.age<=b;
+const sex=s=>p.sex===''?null:s.includes(p.sex);
+const inc=m=>p.inc===''?null:+p.inc<=m;
+const dis=n=>p.dis!==''&&+p.dis>=n;
+const yes=v=>v?true:null;
+const R={
+ age:(a,b)=>[age(a,b),b?`வயது ${a} – ${b}`:`வயது ${a} அல்லது அதற்கு மேல்`,b?`Age ${a} to ${b}`:`Age ${a} or above`],
+ fem:()=>[sex('f'),'பெண்','Woman or girl'],
+ inc:(m,s)=>[inc(m),`குடும்ப ஆண்டு வருமானம் ${s[0]} வரை`,`Family income up to ${s[1]} a year`],
+ poor:()=>[yes(h('poor')),'வேறு வருமானமோ ஆதரவோ இல்லை; சொத்து மதிப்பு ₹1 லட்சம் வரை (அரசு இலவச வீடு கணக்கில் சேராது)','No other income or support; property worth up to ₹1 lakh (a free government house is not counted)'],
+ tag:k=>[h(k),...TN[k]],
+ ask:(ta,en)=>[null,ta,en]
+};
+const special=()=>['sc','bc'].includes(p.com)||sex('ft')||dis(40)||h('exs')||h('mino');
+const toAge=lo=>p.age===''?null:+p.age<lo||+p.age>55?false:+p.age<=45||special()?true:p.com&&p.sex?false:null;
+const K72=['₹72,000','₹72,000'],K250=['₹2.5 லட்சம்','₹2.5 lakh'];
+const minor=()=>p.age!==''&&+p.age<18;
+const kidCol=()=>h('dcol')||h('scol');
+const inCol=()=>p.edu=='c'||kidCol();
+const childHere=()=>minor()||h('kids')?true:p.age===''?null:false;
+
+/* ---------- schemes ----------
+ g: S state, C central | src: a official document, b other website or news, c not yet checked */
+const S=[
+{id:'vatsalya',g:'C',n:['மிஷன் வாத்சல்யா – குழந்தை நிதி ஆதரவு','Mission Vatsalya – child sponsorship'],a:['மாதம் ₹4,000 (ஒரு குழந்தைக்கு)','₹4,000 a month per child'],
+ r:()=>[[childHere(),'18 வயதுக்குட்பட்ட குழந்தை','A child under 18'],[h('orphan')||h('one')||h('widow')||h('left')||h('ill')||h('gone')?true:h('unable')?null:false,'பெற்றோர் இழப்பு, தாய் தனித்து வளர்ப்பது அல்லது பெற்றோர் கடும் நோய்','Lost parents, mother raising the child alone, or a parent seriously ill'],[inc(96000),'குடும்ப வருமானம்: கிராமம் ₹72,000, நகரம் ₹96,000 வரை','Family income up to ₹72,000 (rural) or ₹96,000 (urban)']],
+ d:['aad','birth','death','med','inc','rat','bank','photo'],o:'dcpu',u:'https://missionvatsalya.wcd.gov.in/',s:'https://mpslsa.gov.in/asset/pdf/nalsa_schemes/SCHEMES%20AND%20PROGRAMMES%20FOR%20CHILDREN%20IN%20STATE%20OF%20MADHYA%20PRADESH.pdf',src:'a',
+ x:['நிதி இருப்பைப் பொறுத்து வரிசைப்படி வழங்கப்படலாம். அன்புக் கரங்கள் திட்டத்துடன் சேர்த்துப் பெற முடியுமா என்று கேளுங்கள்.','May be paid in order of application as funds allow. Ask whether it can be combined with Anbu Karangal.']},
+{id:'anbu',g:'S',n:['அன்புக் கரங்கள்','Anbu Karangal'],a:['மாதம் ₹2,000, 18 வயது வரை','₹2,000 a month until age 18'],
+ r:()=>{const w=h('widow')||h('one');return[[childHere(),'18 வயதுக்குட்பட்ட குழந்தை','A child under 18'],[h('orphan')||w,'பெற்றோர் இருவரும் அல்லது ஒருவர் இல்லை','Lost one or both parents'],...(h('orphan')?[]:[[yes(h('poor')||h('ill')||h('gone')),'உயிருடன் உள்ள பெற்றோர் கைவிட்டார், மாற்றுத்திறனாளி, கடும் நோய், சிறை, அல்லது குடும்பம் வறுமையில்','Living parent has left, is disabled, seriously ill or in prison, or the family is destitute']])]},
+ d:['birth','rat','aad','bank','death','photo'],o:'dcpu',u:'https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-tamil-nadu/anbu-karangal-scheme?lgn=en',s:'https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-tamil-nadu/anbu-karangal-scheme?lgn=en',src:'b'},
+{id:'penn',g:'S',n:['புதுமைப் பெண்','Pudhumai Penn'],a:['மாதம் ₹1,000, படிப்பு முடியும் வரை','₹1,000 a month until the course ends'],
+ r:()=>[[h('dcol')||sex('f'),'பெண் மாணவி','Female student'],[p.edu=='c'||h('dcol'),'முதல் உயர்கல்விப் படிப்பில் சேர்ந்தவர்','In a first higher education course'],[h('govt')||(h('dcol')?null:false),...TN.govt]],
+ d:['aad','mark','bank','photo'],o:'coll',u:'https://penkalvi.tn.gov.in/',s:CH,src:'a',x:['வருமான வரம்பு இல்லை.','No income limit.']},
+{id:'pudh',g:'S',n:['தமிழ்ப் புதல்வன்','Tamil Pudhalvan'],a:['மாதம் ₹1,000, படிப்பு முடியும் வரை','₹1,000 a month until the course ends'],
+ r:()=>[[h('scol')||sex('m'),'ஆண் மாணவர்','Male student'],[p.edu=='c'||h('scol'),'உயர்கல்வி பயில்பவர்','In higher education'],[h('govt')||(h('scol')?null:false),...TN.govt]],
+ d:['aad','mark','bank','photo'],o:'coll',u:'https://umis.tn.gov.in/',s:HED,src:'a'},
+{id:'fg',g:'S',n:['முதல் பட்டதாரி கல்விக் கட்டணச் சலுகை','First graduate tuition fee concession'],a:['ஆண்டுக்கு ₹2,000 – ₹27,500 (கல்லூரியைப் பொறுத்து)','₹2,000 – ₹27,500 a year, by college type'],
+ r:()=>[[inCol(),'கல்லூரி மாணவர்','College student'],[h('first')||(kidCol()?null:false),...TN.first],R.ask('ஒற்றைச் சாளரக் கலந்தாய்வு மூலம் பொறியியல் சேர்க்கை','Engineering seat through single-window counselling')],
+ d:['fg','aad','mark','rat'],o:'coll',u:ES,s:'https://dte.tn.gov.in/schemes-engineering-students',src:'a',x:['முதல் பட்டதாரி சான்றிதழை இ-சேவையில் பெற்று, கலந்தாய்வின்போது கொடுக்க வேண்டும்.','Get the first graduate certificate from e-Sevai and submit it at counselling.']},
+{id:'pmssc',g:'C',n:['SC/ST மேற்படிப்பு உதவித்தொகை (போஸ்ட் மெட்ரிக்)','Post-matric scholarship for SC/ST'],a:['கட்டாயக் கட்டணங்கள் + பராமரிப்புத் தொகை','Compulsory fees plus an allowance'],
+ r:()=>[[inCol(),'கல்லூரி / டிப்ளமோ / ஐடிஐ மாணவர்','College, diploma or ITI student'],[p.com===''?null:p.com=='sc','ஆதிதிராவிடர் / பழங்குடியினர்','SC or ST'],R.inc(250000,K250)],
+ d:['com','inc','aad','bank','mark','bona'],o:'coll',u:'https://umis.tn.gov.in/',s:'https://dte.tn.gov.in/schemes-engineering-students',src:'a'},
+{id:'pmsbc',g:'S',n:['BC / MBC / DNC கல்வி உதவித்தொகை','BC / MBC / DNC scholarship'],a:['கட்டணச் சலுகை; விடுதி மாணவருக்கு ஆண்டுக்கு ₹4,000','Fees covered; ₹4,000 a year for hostel students'],shut:['2026-27 விண்ணப்பம் அக்டோபர் 21 அன்று முடிந்ததாகச் செய்தி','2026-27 window reported closed on 21 October'],
+ r:()=>[[inCol(),'கல்லூரி மாணவர்','College student'],[p.com===''?null:p.com=='bc','BC / MBC / DNC','BC, MBC or DNC'],[inc(250000)===false?null:inc(250000),'குடும்ப வருமானம் ₹2.5 லட்சம் வரை; அரசு / உதவி பெறும் கல்லூரியில் 3 ஆண்டுப் பட்டத்துக்கு வரம்பு இல்லை','Family income up to ₹2.5 lakh; no limit for a 3-year degree in a government or aided college']],
+ d:['com','inc','aad','bank','mark','bona'],o:'coll',u:'https://umis.tn.gov.in/',s:'https://www.bcw.tn.gov.in/files/9--CITIZEN%20CHART-BC-MBC-2026-27--E.pdf',src:'a'},
+{id:'widp',g:'S',n:['ஆதரவற்ற விதவை ஓய்வூதியம்','Destitute widow pension'],a:['மாதம் ₹1,200','₹1,200 a month'],
+ r:()=>[R.fem(),R.tag('widow'),R.age(18,59),R.poor()],d:['wid','death','aad','rat','bank','photo'],o:'sevai',u:ES,s:CRA,src:'a',x:['60 வயதுக்கு மேல் முதியோர் ஓய்வூதியத்துக்கு விண்ணப்பிக்கலாம்.','From age 60, apply for the old age pension instead.']},
+{id:'desp',g:'S',n:['கைவிடப்பட்ட பெண்கள் ஓய்வூதியம்','Deserted wives pension'],a:['மாதம் ₹1,200','₹1,200 a month'],
+ r:()=>[R.fem(),R.tag('left'),R.age(30,59),R.poor(),R.ask('விவாகரத்து, சட்டப்படி பிரிவு அல்லது 5 ஆண்டுகளுக்கு மேல் கைவிடப்பட்டவர்','Divorced, legally separated, or deserted for 5 years or more')],d:['sep','aad','rat','bank','photo'],o:'sevai',u:ES,s:CRA,src:'a'},
+{id:'unmp',g:'S',n:['திருமணமாகாத ஏழைப் பெண்கள் ஓய்வூதியம்','Unmarried women’s pension'],a:['மாதம் ₹1,200','₹1,200 a month'],
+ r:()=>[R.fem(),R.tag('single'),R.age(50,59),R.poor()],d:['aad','rat','birth','bank','photo'],o:'sevai',u:ES,s:CRA,src:'a'},
+{id:'oap',g:'C',n:['முதியோர் ஓய்வூதியம் (மத்திய + மாநில நிதி)','Old age pension (central + state funds)'],a:['மாதம் ₹1,200','₹1,200 a month'],
+ r:()=>[R.age(60),R.poor()],d:['birth','aad','rat','bank','photo'],o:'sevai',u:ES,s:CRA,src:'a',x:['விண்ணப்பம் மாநில வருவாய்த் துறை வழியாகவே.','You apply through the state Revenue department.']},
+{id:'cmupt',g:'S',n:['முதலமைச்சரின் உழவர் பாதுகாப்புத் திட்ட ஓய்வூதியம்','CM’s Uzhavar Padhukappu pension'],a:['மாதம் ₹1,200','₹1,200 a month'],
+ r:()=>[R.age(60),[h('lab')||(h('farm')?null:false),'நிலமற்ற விவசாயத் தொழிலாளி அல்லது சிறு விவசாயி','Landless farm labourer or small farmer'],R.poor(),R.ask('திட்ட உறுப்பினர் அட்டை உள்ளவர்','Holds the scheme membership card')],d:['aad','rat','bank','photo'],o:'sevai',u:ES,s:CRA,src:'a',x:['முதியோர் ஓய்வூதியத்துக்குப் பதிலாக; இரண்டையும் சேர்த்துப் பெற முடியுமா என்று கேளுங்கள்.','Usually instead of the old age pension; ask before applying for both.']},
+{id:'daps',g:'S',n:['மாற்றுத்திறனாளிகள் ஓய்வூதியம்','Differently abled pension'],a:['மாதம் ₹1,500','₹1,500 a month'],
+ r:()=>[[dis(40),'40% அல்லது அதற்கு மேல் மாற்றுத்திறன்','Disability of 40% or more'],R.age(18),[yes(h('poor')||h('job')),'வேலை இல்லாதவர்; அல்லது தனியார் / சுயதொழில் வருமானம் ஆண்டுக்கு ₹3 லட்சம் வரை','Unemployed, or private or self-employed earning up to ₹3 lakh a year']],d:['dis','aad','rat','bank','photo'],o:'sevai',u:ES,s:CRA,src:'a',x:['80% அல்லது அதற்கு மேல் உள்ள ஏழைக் குடும்பத்தினருக்கு மத்திய நிதியும் சேர்ந்து இதே தொகை. பராமரிப்பு உதவித்தொகையுடன் சேர்த்துப் பெற முடியுமா என்று கேளுங்கள்.','At 80% or more, poor families get the same total with central funds. Ask whether it can be combined with the maintenance allowance.']},
+{id:'maint',g:'S',n:['மாற்றுத்திறனாளிகள் பராமரிப்பு உதவித்தொகை','Maintenance allowance for severe disability'],a:['மாதம் ₹2,000','₹2,000 a month'],
+ r:()=>[[dis(75)?true:dis(40)?null:false,'75% அல்லது அதற்கு மேல்; அறிவுசார் குறைபாடு, தசைச் சிதைவு, தொழுநோய் எனில் 40%','75% or more; or 40% for intellectual disability, muscular dystrophy or leprosy'],R.ask('பயிற்சி அல்லது வேலை மூலம் மறுவாழ்வு பெற இயலாத நிலை','Cannot be supported through training or work')],d:['dis','aad','rat','bank','photo'],o:'dd',u:'https://scd.tn.gov.in/',s:DB,src:'a'},
+{id:'dsch',g:'S',n:['மாற்றுத்திறனாளி மாணவர் உதவித்தொகை','Scholarship for disabled students'],a:['ஆண்டுக்கு ₹2,000 – ₹14,000','₹2,000 – ₹14,000 a year'],
+ r:()=>[[dis(40),'மாற்றுத்திறனாளி அடையாள அட்டை','Disability ID card'],[p.edu!=='','பள்ளி அல்லது கல்லூரி மாணவர்','School or college student']],d:['dis','bona','mark','aad','bank'],o:'dd',u:'https://scd.tn.gov.in/',s:DB,src:'a'},
+{id:'dun',g:'S',n:['வேலையற்ற மாற்றுத்திறனாளி உதவித்தொகை','Unemployment allowance for disabled persons'],a:['மாதம் ₹600 – ₹1,000','₹600 – ₹1,000 a month'],
+ r:()=>[[dis(40),'மாற்றுத்திறனாளி','Has a disability'],R.tag('job'),R.ask('வேலைவாய்ப்பு அலுவலகத்தில் பதிந்து ஓராண்டு ஆனவர்','On the employment register for a year or more')],d:['dis','mark','aad','bank'],o:'emp',u:'https://tnvelaivaaippu.gov.in/',s:DB,src:'a'},
+{id:'dbus',g:'S',n:['மாற்றுத்திறனாளிகள் பேருந்துச் சலுகை','Bus concession for disabled persons'],a:['நகரப் பேருந்து இலவசம்; மாநிலம் முழுதும் 25% கட்டணம்','Free city buses; 25% fare statewide'],
+ r:()=>[[dis(40),'மாற்றுத்திறனாளி அடையாள அட்டை','Disability ID card']],d:['dis','aad','photo'],o:'dd',u:'https://scd.tn.gov.in/',s:DB,src:'a',x:['நகரப் பேருந்தில் துணைக்கு வரும் ஒருவருக்கும் இலவசம்.','One escort also travels free on city buses.']},
+{id:'mrmbs',g:'C',n:['முத்துலட்சுமி ரெட்டி மகப்பேறு உதவி (PMMVY உடன்)','Muthulakshmi Reddy maternity benefit (with PMMVY)'],a:['₹18,000 (₹14,000 பணம் + ஊட்டச்சத்துப் பெட்டகம்)','₹18,000 (₹14,000 cash + nutrition kits)'],
+ r:()=>[R.tag('preg'),R.age(19),R.ask('முதல் இரண்டு பிரசவங்கள்; SC/ST, வறுமைக் கோடு அல்லது வருமானம் ₹8 லட்சத்துக்குள்','First two deliveries; and SC/ST, below poverty line, or income under ₹8 lakh')],d:['aad','rat','bank','photo'],o:'phc',u:'https://picme.tn.gov.in/',s:HFW,src:'a',x:['கர்ப்பம் உறுதியானதும் பதிவு செய்யுங்கள்.','Register as soon as the pregnancy is confirmed.']},
+{id:'gcps',g:'S',n:['முதலமைச்சரின் பெண் குழந்தை பாதுகாப்புத் திட்டம்','CM’s Girl Child Protection Scheme'],a:['₹50,000 வைப்பு (ஒரு பெண்); தலா ₹25,000 (இரு பெண்கள்)','₹50,000 deposit for one girl; ₹25,000 each for two'],
+ r:()=>[R.tag('girls'),R.inc(72000,K72),R.ask('குழந்தைக்கு 3 வயது ஆகும் முன் விண்ணப்பம் (இரு பெண்கள் எனில் இரண்டாவது குழந்தைக்கு)','Apply before the child turns 3 (the second child, if two)'),R.ask('பெற்றோரில் ஒருவர் 40 வயதுக்குள் குடும்பக் கட்டுப்பாடு செய்தவர்','One parent sterilised before age 40')],d:['birth','inc','aad','rat','photo'],o:'dswo',u:CH,s:CH,src:'a',x:['18 வயதில் முதிர்வுத் தொகை; 10ஆம் வகுப்புப் பொதுத்தேர்வு எழுதியிருக்க வேண்டும்.','Paid at 18 if she has sat the Class 10 public exam.']},
+{id:'ssy',g:'C',n:['செல்வமகள் சேமிப்புத் திட்டம் (சுகன்யா சம்ரித்தி)','Sukanya Samriddhi savings account'],a:['பெண் குழந்தைக்கான அரசுச் சேமிப்புக் கணக்கு','Government savings account for a girl'],
+ r:()=>[R.tag('girl')],d:['birth','aad','photo'],o:'post',u:'https://www.indiapost.gov.in/',s:'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026121762801.pdf',src:'a',x:['இது உதவித்தொகை அல்ல; உங்கள் பணத்தைச் சேமிக்கிறீர்கள். ஆண்டுக்குக் குறைந்தது ₹250, அதிகபட்சம் ₹1.5 லட்சம்.','This is not a grant; you save your own money, from ₹250 to ₹1.5 lakh a year.']},
+{id:'evr',g:'S',n:['ஏழை விதவையர் மகள் திருமண உதவி (ஈ.வெ.ரா. மணியம்மையார்)','Marriage aid for daughters of poor widows'],a:['₹25,000 / ₹50,000 + 8 கிராம் தங்கம்','₹25,000 or ₹50,000 + 8 g gold'],
+ r:()=>[R.tag('widow'),R.tag('wed'),R.inc(72000,K72),R.ask('மணமகளுக்கு 18 வயது நிறைவு','Bride is 18 or older')],d:['wid','inc','inv','aad','birth'],o:'dswo',u:CH,s:CH,src:'a',x:['திருமணத்துக்கு 40 நாட்களுக்கு முன் விண்ணப்பிக்கவும். ₹50,000 பட்டம் / டிப்ளமோ பெற்றவருக்கு. தற்போதைய தொகையை உறுதிசெய்யவும்.','Apply 40 days before the wedding. ₹50,000 is for degree or diploma holders. Confirm the current amount.']},
+{id:'annai',g:'S',n:['ஆதரவற்ற பெண்கள் திருமண உதவி (அன்னை தெரசா)','Marriage aid for orphan girls'],a:['₹25,000 / ₹50,000 + 8 கிராம் தங்கம்','₹25,000 or ₹50,000 + 8 g gold'],
+ r:()=>[R.fem(),R.tag('orphan'),R.tag('wed'),R.age(18)],d:['death','inv','aad','birth'],o:'dswo',u:CH,s:CH,src:'a',x:['வருமான வரம்பு இல்லை. திருமணத்துக்கு 40 நாட்களுக்கு முன் விண்ணப்பிக்கவும்.','No income limit. Apply 40 days before the wedding.']},
+{id:'sew',g:'S',n:['இலவச மோட்டார் தையல் இயந்திரம்','Free motorised sewing machine'],a:['தையல் இயந்திரம் இலவசம்','Free sewing machine'],
+ r:()=>[[sex('f')||(dis(40)?true:sex('f')),'பெண் அல்லது மாற்றுத்திறனாளி','Woman, or person with a disability'],R.age(20,40),[h('widow')||h('left')||h('poor')||dis(40)||inc(72000)===true,'கணவரை இழந்தவர், கைவிடப்பட்டவர், மாற்றுத்திறனாளி அல்லது ஏழ்மையில் உள்ளவர்','Widowed, deserted, disabled or in poverty'],R.inc(72000,K72),R.ask('3 அல்லது 6 மாதத் தையல் பயிற்சிச் சான்றிதழ்','3- or 6-month tailoring certificate')],d:['inc','aad','birth','photo'],o:'dswo',u:CH,s:CH,src:'a'},
+{id:'cmchis',g:'S',n:['முதலமைச்சரின் விரிவான மருத்துவக் காப்பீடு','CM’s health insurance (CMCHIS)'],a:['குடும்பத்துக்கு ஆண்டுக்கு ₹5 லட்சம் வரை சிகிச்சை; ₹25 லட்சமாக உயர்த்த அறிவிப்பு','Up to ₹5 lakh of treatment a family each year; a rise to ₹25 lakh is announced'],
+ r:()=>[[inc(120000)?true:p.inc=='250000'||dis(40)?null:inc(250000),'குடும்ப வருமானம் ₹1.2 லட்சம் வரை; புதிய காப்பீட்டில் ₹2.5 லட்சம் வரை எனச் செய்தி','Family income up to ₹1.2 lakh; reported to rise to ₹2.5 lakh under the new policy']],d:['rat','aad','inc'],o:'ins',u:'https://www.cmchistn.com/',s:HFW,src:'a',x:['புதிய காப்பீடு ஜனவரி 11, 2027 முதல் தொடங்கும் எனச் செய்தி. மாற்றுத்திறனாளி உள்ள குடும்பத்துக்கு வருமான வரம்பு உண்டா என்று மையத்தில் கேளுங்கள்.','The new policy is reported to start on 11 January 2027. If a family member is disabled, ask the centre whether the income limit applies.']},
+
+{id:'eld',g:'S',n:['முதலமைச்சரின் முதியோர் மருத்துவக் காப்பீடு','CM’s elderly health insurance'],a:['70+ வயதினருக்கு மருத்துவக் காப்பீடு','Health cover for people aged 70+'],
+ r:()=>[R.age(70)],d:['aad','rat','birth'],o:'ins',u:'https://www.cmchistn.com/',s:'https://gramsuvidha.co.in/en/tamil-nadu-chief-minister-elderly-health-insurance-scheme-guide/',shut:['ஆணை வெளியானது; பதிவு தொடங்கும் நாள் அறிவிக்கப்படவில்லை','Order issued; enrolment date not announced'],src:'b',x:['வருமான வரம்பு இல்லை எனத் தகவல். காப்பீட்டுத் தொகை இன்னும் அறிவிக்கப்படவில்லை. 1800 425 3993இல் கேளுங்கள்.','Reported to have no income limit. The cover amount is not announced yet. Ask on 1800 425 3993.']},
+{id:'nfbs',g:'S',n:['துயர் துடைப்புத் திட்டம் (குடும்பத் தலைவர் இறப்பு)','Distress Relief Scheme (death of the main earner)'],a:['ஒருமுறை ₹20,000','₹20,000, once'],
+ r:()=>[R.tag('bread'),R.ask('இறந்தவரின் வயது 18 – 59','The person who died was aged 18 to 59')],d:['death','aad','rat','bank'],o:'tal',u:ES,s:REV,src:'a',x:['ஆண், பெண் யார் இறந்திருந்தாலும் பொருந்தும். மத்திய அரசின் தேசியக் குடும்ப நல உதவி பற்றியும் கேளுங்கள்.','Applies whether a man or a woman died. Ask about the central National Family Benefit Scheme too.']},
+{id:'une',g:'S',n:['வேலையற்றோர் உதவித்தொகை','Unemployment assistance'],a:['படிப்பைப் பொறுத்து மாதம் ₹200 – ₹600','₹200 – ₹600 a month, by education'],
+ r:()=>[R.tag('job'),[p.edu==='','முழுநேர மாணவர் அல்ல','Not a full-time student'],[age(18,p.com=='sc'?45:40),'40 வயது வரை (SC/ST 45)','Age up to 40 (45 for SC/ST)'],R.inc(72000,K72),R.ask('வேலைவாய்ப்பு அலுவலகத்தில் பதிந்து 5 ஆண்டுகள் ஆனவர்','On the employment register for 5 years or more')],d:['mark','inc','aad','bank'],o:'emp',u:'https://tnvelaivaaippu.gov.in/',s:'https://www.tnvelaivaaippu.gov.in/pdf/FAQ.pdf',src:'a'},
+{id:'twees',g:'S',n:['பெண் தொழில்முனைவோர் திட்டம் (TWEES)','Women entrepreneurs scheme (TWEES)'],a:['₹10 லட்சம் வரை கடன், 25% மானியம் (₹2 லட்சம் வரை)','Loan up to ₹10 lakh, 25% subsidy (max ₹2 lakh)'],
+ r:()=>[[sex('ft'),'பெண் அல்லது திருநர்','Woman or transgender person'],R.age(18,55),R.tag('biz')],d:['aad','rat','bank','plan','photo'],o:'dic',u:'https://www.msmeonline.tn.gov.in/twees/',s:'https://nilgiris.nic.in/?p=56919',src:'a',x:['வயது வரம்பை மாவட்டத் தொழில் மையத்தில் உறுதிசெய்யவும்.','Confirm the age limit at the District Industries Centre.']},
+{id:'uyegp',g:'S',n:['வேலையற்ற இளைஞர் வேலைவாய்ப்புத் திட்டம் (UYEGP)','Self-employment loans (UYEGP)'],a:['₹15 லட்சம் வரை கடன், 25% மானியம் (₹3.75 லட்சம் வரை)','Loan up to ₹15 lakh, 25% subsidy (max ₹3.75 lakh)'],
+ r:()=>[R.tag('biz'),[toAge(18),'வயது 18 – 45 (பெண்கள், SC/ST, BC, MBC, சிறுபான்மையினர், மாற்றுத்திறனாளி உள்ளிட்ட சிறப்புப் பிரிவினர் 55 வரை)','Age 18 to 45 (up to 55 for special categories such as women, SC/ST, BC, MBC, minorities and disabled people)'],R.ask('8ஆம் வகுப்புத் தேர்ச்சி','Passed Class 8')],d:['mark','aad','rat','plan','photo'],o:'dic',u:'https://www.msmeonline.tn.gov.in/uyegp/',s:'https://tn.gov.in/rti/msme/msme_e_pn_2024_25.pdf',src:'a',x:['2024-25 ஆவணம் வணிகத் தொழில்களுக்கு மட்டும் என்கிறது. குடும்ப வருமான வரம்பு ₹8 லட்சம் எனத் தகவல்; மையத்தில் கேளுங்கள்.','The 2024-25 document lists it for trading businesses only. A family income limit of ₹8 lakh is reported; ask the centre.']},
+{id:'tgp',g:'S',n:['திருநர் ஓய்வூதியம்','Transgender pension'],a:['மாதம் ₹1,500','₹1,500 a month'],
+ r:()=>[[sex('t'),'திருநர் நல வாரிய அடையாள அட்டை உள்ளவர்','Holds the Transgender Welfare Board ID'],[p.age===''?null:+p.age>40,'40 வயதுக்கு மேல்','Aged over 40'],[yes(h('poor')),'உழைக்க இயலாதவர், குடும்ப ஆதரவு இல்லை','Unable to work and without family support']],d:['aad','rat','bank','photo'],o:'dswo',u:CH,s:CH,src:'a'},
+{id:'kisan',g:'C',n:['பி.எம். கிசான்','PM-KISAN'],a:['ஆண்டுக்கு ₹6,000','₹6,000 a year'],
+ r:()=>[R.tag('farm'),R.ask('வருமான வரி செலுத்தாதவர், அரசு ஊழியர் அல்ல; நிலம் உங்கள் பெயரில்','Not an income tax payer or government employee; land is in your name')],d:['aad','bank','land'],o:'pmk',u:'https://pmkisan.gov.in/',s:'https://pib.gov.in/PressReleasePage.aspx?PRID=2330414',src:'a',x:['ரூ.2,000 வீதம் மூன்று தவணைகள்.','Paid as three instalments of ₹2,000.']},
+{id:'wbus',g:'S',n:['மகளிர் கட்டணமில்லாப் பேருந்துப் பயணம்','Free bus travel for women'],a:['இலவசப் பயணம்','Free travel'],
+ r:()=>[[sex('ft'),'பெண் அல்லது திருநர்','Woman or transgender person']],d:[],o:'bus',u:'https://www.tnstc.in/',s:'https://cms.tn.gov.in/cms_migrated/document/docfiles/transport_e_pn_2025_26.pdf',src:'a',x:['திட்டத்தில் உள்ள அரசுப் பேருந்துகளில் மட்டும்.','Only on government buses covered by the scheme.']},
+{id:'mut',g:'S',n:['மகளிர் உரிமைத் தொகை (மதிப்புமிகு மகளிர் திட்டம்)','Magalir Urimai Thogai (now Madhippumigu Magalir Thittam)'],a:['மாதம் ₹1,000','₹1,000 a month'],shut:['புதிய விண்ணப்பம் இப்போது இல்லை','No new applications at present'],
+ r:()=>[R.fem(),R.age(21),R.inc(250000,K250),R.ask('குடும்பத் தலைவி; கார், அரசு வேலை, வருமான வரி இல்லாத குடும்பம்','Head of a family with no car, government job or income tax')],d:['rat','aad','bank'],o:'sevai',u:'https://kmut.tn.gov.in/',s:'https://haqdaar.in/magalir-urimai-thogai-tamil-nadu-2026/',src:'b',x:['₹2,500 வாக்குறுதி இன்னும் நடைமுறைக்கு வரவில்லை எனத் தகவல் (டிசம்பர் 2026).','The promised ₹2,500 is reported as not started (December 2026).']},
+{id:'conw',g:'S',n:['கட்டுமானத் தொழிலாளர் நல வாரியம்','Construction Workers Welfare Board'],a:['கல்வி, திருமணம், மகப்பேறு, ஓய்வூதிய உதவிகள்; இயற்கை மரணம் ₹50,000','Aid for education, marriage, maternity and pension; ₹50,000 on natural death'],
+ r:()=>[R.tag('con'),[age(18,59),'பதிவு செய்ய வயது 18 – 59','Age 18 to 59 to register']],d:['aad','rat','bank','photo','work','birth'],o:'lab',u:'https://tnuwwb.tn.gov.in/',s:'https://tnuwwb.tn.gov.in/docs/welfare-claim.pdf',src:'a',x:['உதவிகளைப் பெற முதலில் வாரியத்தில் பதிவு செய்ய வேண்டும். பணியிட விபத்து மரணத்துக்கு ₹5 லட்சம்; இது பதிவு செய்யாதவர்களுக்கும் பொருந்தும்.','You must register with the board first. ₹5 lakh for a fatal worksite accident, which also covers unregistered workers.']},
+{id:'unw',g:'S',n:['அமைப்புசாராத் தொழிலாளர் நல வாரியங்கள்','Unorganised workers’ welfare boards'],a:['கல்வி, திருமணம், மகப்பேறு, ஓய்வூதிய உதவிகள்; இயற்கை மரணம் ₹30,000','Aid for education, marriage, maternity and pension; ₹30,000 on natural death'],
+ r:()=>[[h('unorg')||h('vend')||h('art'),...TN.unorg],[age(18,59),'பதிவு செய்ய வயது 18 – 59','Age 18 to 59 to register']],d:['aad','rat','bank','photo','work','birth'],o:'lab',u:'https://tnuwwb.tn.gov.in/',s:'https://tnuwwb.tn.gov.in/docs/welfare-claim.pdf',src:'a',x:['தொழிலுக்கு ஏற்ற வாரியத்தில் முதலில் பதிவு செய்ய வேண்டும். ஓட்டுநர் வாரியத்துக்குத் தொகைகள் வேறு.','Register first with the board for your trade. Amounts differ for the drivers’ board.']},
+{id:'hut',g:'S',n:['வெற்றி வீடு வழங்கும் திட்டம் (முன்பு கலைஞர் கனவு இல்லம்)','Vetri Veedu housing (earlier Kalaignar Kanavu Illam)'],a:['வீடு கட்ட உதவி; முன்பு ₹3.5 லட்சம்','House-building aid; earlier ₹3.5 lakh'],
+ r:()=>[R.tag('hut'),R.ask('கிராமப்புறம்; சொந்த வீட்டுமனை உண்டு; வேறு கான்கிரீட் வீடு இல்லை','Rural area, owns the house site, and has no other concrete house')],d:['aad','rat','bank','land','inc'],o:'bdo',u:'https://tnrd.tn.gov.in/',s:'https://govtschemesregister.com/schemes/tamil-nadu/vetri-veedu-vazhangum-thittam.html',src:'b',x:['ஆகஸ்ட் 2026 பட்ஜெட்டில் பெயர் மாற்றப்பட்டது. புதிய தொகையை ஒன்றிய அலுவலகத்தில் உறுதிசெய்த பிறகே கட்டுமானம் தொடங்குங்கள்.','Renamed in the August 2026 budget. Confirm the new amount before you start building.']},
+{id:'elec',g:'S',n:['வீட்டுக்கு இலவச மின்சாரம்','Free electricity for homes'],a:['இரு மாதத்துக்கு 200 யூனிட் வரை இலவசம்','Up to 200 units free every two months'],
+ r:()=>[R.ask('வீட்டு மின் இணைப்பு; இரு மாதப் பயன்பாடு 500 யூனிட்டுக்குள்','Home connection using 500 units or less in two months')],d:[],o:'eb',u:'https://www.tnpdcl.org/',s:'https://www.deccanchronicle.com/amp/southern-states/tamil-nadu/tn-2031-power-roadmap-for-50-renewable-energy-1981226',src:'b',x:['500 யூனிட்டுக்கு மேல் பயன்படுத்தினால் 100 யூனிட் மட்டும் இலவசம். மே 10, 2026 முதல்.','Above 500 units, only 100 units are free. In force since 10 May 2026.']},
+{id:'kkt',g:'S',n:['கலைஞர் கைவினைத் திட்டம்','Kalaignar Kaivinai Thittam (artisans)'],a:['₹3 லட்சம் வரை கடன், 25% மானியம் (₹50,000 வரை)','Loan up to ₹3 lakh with a 25% subsidy, up to ₹50,000'],
+ r:()=>[R.tag('art'),R.age(35),R.ask('25 கைவினைத் தொழில்களில் ஒன்றில் 5 ஆண்டு அனுபவம்','5 years’ experience in one of 25 listed trades')],d:['aad','rat','bank'],o:'dic',u:'https://www.msmeonline.tn.gov.in/',s:'https://msme.icai.org/wp-content/uploads/2026/06/Tamil-Nadu-State-MSME-Policy.pdf',src:'b',x:['இது கடன்; மானியம் போக மீதியைத் திருப்பிச் செலுத்த வேண்டும். திட்டம் தொடர்கிறதா என உறுதிசெய்யவும்.','This is a loan; you repay what the subsidy does not cover. Confirm the scheme is still running.']},
+{id:'pmuy',g:'C',n:['பிரதமரின் உஜ்வாலா திட்டம்','PM Ujjwala Yojana'],a:['வைப்புத்தொகை இல்லாத எரிவாயு இணைப்பு','Deposit-free LPG connection'],
+ r:()=>[R.fem(),R.age(18),R.tag('nogas'),[yes(h('poor')||(p.inc!==''&&+p.inc<=72000)),'ஏழைக் குடும்பம் (உறுதிமொழிப் படிவம்)','Poor household (signed declaration)']],d:['aad','rat','bank'],o:'gas',u:'https://www.pmuy.gov.in/',s:'https://www.pmuy.gov.in/faq.html',src:'a'},
+{id:'svan',g:'C',n:['பி.எம். ஸ்வநிதி','PM SVANidhi'],a:['பிணையில்லாக் கடன்: ₹15,000, ₹25,000, ₹50,000','Collateral-free loans of ₹15,000, ₹25,000, then ₹50,000'],
+ r:()=>[R.tag('vend'),R.age(18),R.ask('விற்பனைச் சான்று அல்லது பரிந்துரைக் கடிதம்','Vending certificate or letter of recommendation')],d:['aad','bank','vc'],o:'ulb',u:'https://pmsvanidhi.mohua.gov.in/',s:'https://www.mohua.gov.in/static/uploads/2026/01/a3a17370145e0870a79df74bfbab766f.pdf',src:'a',x:['இது கடன்; திருப்பிச் செலுத்த வேண்டும்.','This is a loan and must be repaid.']},
+{id:'vish',g:'C',n:['பி.எம். விஸ்வகர்மா','PM Vishwakarma'],a:['கருவிகளுக்கு ₹15,000, பயிற்சி நாளுக்கு ₹500, ₹3 லட்சம் வரை கடன்','₹15,000 for tools, ₹500 a day in training, loans up to ₹3 lakh'],
+ r:()=>[R.tag('art'),R.age(18),R.ask('18 பாரம்பரியத் தொழில்களில் ஒன்று; குடும்பத்தில் ஒருவருக்கு மட்டும்; தமிழ்நாட்டில் பதிவு நடக்கிறதா','One of 18 listed trades, one person per family, and registration is open in Tamil Nadu')],d:['aad','rat','bank'],o:'pmk',u:'https://pmvishwakarma.gov.in/',s:'https://myscheme.gov.in/schemes/pmv',src:'a'},
+{id:'pmsby',g:'C',n:['பிரதமரின் விபத்துக் காப்பீடு (PMSBY)','PMSBY accident insurance'],a:['₹2 லட்சம் விபத்துக் காப்பீடு; ஆண்டுக் கட்டணம் ₹20','₹2 lakh accident cover for ₹20 a year'],
+ r:()=>[R.age(18,70),R.ask('வங்கி அல்லது அஞ்சலகக் கணக்கு','Has a bank or post office account')],d:['aad','bank'],o:'bk',u:'https://www.jansuraksha.gov.in/',s:'https://pib.gov.in/PressReleasePage.aspx?PRID=2267143',src:'a'},
+{id:'pmjjby',g:'C',n:['பிரதமரின் ஆயுள் காப்பீடு (PMJJBY)','PMJJBY life insurance'],a:['₹2 லட்சம் ஆயுள் காப்பீடு; ஆண்டுக் கட்டணம் ₹436','₹2 lakh life cover for ₹436 a year'],
+ r:()=>[R.age(18,50),R.ask('வங்கி அல்லது அஞ்சலகக் கணக்கு','Has a bank or post office account')],d:['aad','bank'],o:'bk',u:'https://www.jansuraksha.gov.in/',s:'https://pib.gov.in/PressReleasePage.aspx?PRID=2267143',src:'a'},
+{id:'apy',g:'C',n:['அடல் ஓய்வூதியத் திட்டம்','Atal Pension Yojana'],a:['60 வயதுக்குப் பின் மாதம் ₹1,000 – ₹5,000','₹1,000 – ₹5,000 a month after 60'],
+ r:()=>[R.age(18,40),R.ask('வங்கிக் கணக்கு உள்ளவர்; இதுவரை வருமான வரி செலுத்தாதவர்; மாதச் சந்தா செலுத்த முடியும்','Has a bank account, has never paid income tax, and can pay monthly')],d:['aad','bank'],o:'bk',u:'https://www.jansuraksha.gov.in/',s:'https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy',src:'a'},
+{id:'accr',g:'S',n:['விபத்து நிவாரணத் திட்டம்','Accident Relief Scheme'],a:['₹20,000 (இறப்பு); காயம் ₹7,500 – ₹15,000','₹20,000 on death; ₹7,500 – ₹15,000 for injury'],
+ r:()=>[R.tag('bread'),R.ask('விபத்தால் இறப்பு அல்லது காயம்; வயது 18 – 59','Died or injured in an accident, aged 18 to 59'),R.ask('அரசு அறிவித்த 44 தொழில்களில் ஒன்று','Worked in one of the 44 listed occupations')],d:['death','aad','rat','bank'],o:'tal',u:ES,s:REV,src:'a'},
+{id:'uzh',g:'S',n:['உழவர் பாதுகாப்புத் திட்டம்','Uzhavar Pathukappu Thittam'],a:['கல்வி ₹1,250 – ₹6,750, திருமணம் ₹8,000 – ₹10,000, இயற்கை மரணம் ₹20,000','Education ₹1,250 – ₹6,750, marriage ₹8,000 – ₹10,000, natural death ₹20,000'],
+ r:()=>[[h('farm')||h('lab'),'விவசாயத் தொழிலாளி அல்லது சிறு / குறு விவசாயி','Farm worker, or small or marginal farmer'],R.age(18,65),...(h('lab')?[]:[R.ask('நன்செய் 2.5 ஏக்கர் அல்லது புன்செய் 5 ஏக்கர் வரை','Up to 2.5 acres wet land or 5 acres dry land')])],d:['aad','rat','bank','photo'],o:'tal',u:ES,s:REV,src:'a',x:['முதலில் உறுப்பினராகப் பதிவு செய்யுங்கள். வேறு கல்வி உதவி பெற்றாலும் இந்தக் கல்வி உதவியும் கிடைக்கும்.','Register as a member first. The education aid can be taken alongside other schemes.']},
+{id:'wbd',g:'S',n:['கைம்பெண்கள், ஆதரவற்ற பெண்கள் நல வாரியம்','Widows and Destitute Women Welfare Board'],a:['கல்வி, மருத்துவம், வேலை, தொழிற்பயிற்சி உதவி','Help with education, health, work and training'],
+ r:()=>[R.fem(),[h('widow')||h('left')||h('single'),'கணவரை இழந்தவர், கைவிடப்பட்டவர் அல்லது திருமணமாகாதவர்','Widowed, deserted or unmarried'],R.age(18)],d:['aad','rat','photo'],o:'dswo',u:CH,s:CH,src:'a',x:['உதவி தேவையைப் பொறுத்து வழங்கப்படும்.','Support depends on need.']},
+{id:'meal',g:'S',n:['பள்ளி காலை உணவும் சத்துணவும்','School breakfast and noon meal'],a:['இலவச உணவு','Free meals'],
+ r:()=>[[p.edu=='s'||(h('kids')?null:false),'பள்ளியில் படிக்கும் குழந்தை','A child in school'],R.ask('அரசு அல்லது உதவிபெறும் பள்ளி; காலை உணவு 1–5 வகுப்பு','Govt or aided school; breakfast is for Class 1–5')],d:[],o:'sch',u:SED,s:SED,src:'a'},
+{id:'kit',g:'S',n:['இலவசப் பாடநூல், சீருடை, காலணி, பை, மிதிவண்டி','Free books, uniform, shoes, bag and bicycle'],a:['பள்ளிப் பொருட்கள் இலவசம்','Free school items'],
+ r:()=>[[p.edu=='s'||(h('kids')?null:false),'பள்ளியில் படிக்கும் குழந்தை','A child in school'],R.ask('அரசு அல்லது உதவிபெறும் பள்ளி','Government or aided school')],d:[],o:'sch',u:SED,s:SED,src:'a',x:['பொருட்கள் வகுப்புக்கு ஏற்ப மாறும். மிதிவண்டி 11ஆம் வகுப்பில்.','Items vary by class. The bicycle comes in Class 11.']},
+{id:'lostp',g:'S',n:['வருவாய் ஈட்டும் பெற்றோரை இழந்த மாணவர் நிதியுதவி','Aid for students who lost an earning parent'],a:['தொகையைப் பள்ளியில் கேளுங்கள்','Ask the school for the amount'],
+ r:()=>[[p.edu=='s'||(h('kids')?null:false),'1–12 வகுப்பு மாணவர்','Student in Class 1–12'],[h('orphan')||h('one')||h('widow')||h('bread'),'வருவாய் ஈட்டும் பெற்றோரை இழந்தவர்','Lost an earning parent'],R.ask('அரசு அல்லது உதவிபெறும் பள்ளி','Government or aided school')],d:['death','bona','bank','aad'],o:'sch',u:SED,s:SED,src:'a'},
+{id:'nmms',g:'C',n:['தேசிய வருவாய்வழித் திறன் தேர்வு (NMMS)','National Means-cum-Merit Scholarship (NMMS)'],a:['ஆண்டுக்கு ₹12,000, 9 – 12 வகுப்பு','₹12,000 a year, Class 9 to 12'],
+ r:()=>[[p.edu=='s','பள்ளி மாணவர்','School student'],[inc(250000)===false?null:inc(250000),'குடும்ப வருமானம் ₹3.5 லட்சம் வரை','Family income up to ₹3.5 lakh'],R.ask('8ஆம் வகுப்பில் 55%+ பெற்று தேர்வு எழுத வேண்டும்','55% or more in Class 8, and pass the test')],d:['inc','bank','aad','bona'],o:'sch',u:NS,s:SED,src:'a'},
+{id:'trust',g:'S',n:['ஊரகத் திறனாய்வுத் தேர்வு (TRUST)','TRUST rural talent scholarship'],a:['ஆண்டுக்கு ₹1,000, 4 ஆண்டுகள்','₹1,000 a year for 4 years'],
+ r:()=>[[p.edu=='s','பள்ளி மாணவர்','School student'],R.ask('9ஆம் வகுப்பு, கிராமப்புறப் பள்ளி; தேர்வில் தேர்ச்சி','Class 9 in a rural school; pass the test')],d:['bona','bank','aad'],o:'sch',u:SED,s:SED,src:'a'},
+{id:'cmts',g:'S',n:['முதலமைச்சரின் திறனாய்வுத் தேர்வு','CM’s Talent Search'],a:['ஆண்டுக்கு ₹10,000, 2 ஆண்டுகள்','₹10,000 a year for 2 years'],
+ r:()=>[[p.edu=='s','பள்ளி மாணவர்','School student'],[h('govt')||null,'அரசுப் பள்ளி மாணவர்','Government school student'],R.ask('10ஆம் வகுப்பு முடித்து தேர்வு எழுத வேண்டும்','Finished Class 10 and pass the test')],d:['bona','bank','aad','mark'],o:'sch',u:SED,s:SED,src:'a'},
+{id:'q75',g:'S',n:['7.5% ஒதுக்கீடு: தொழிற்கல்வி முழுக் கட்டணம்','7.5% quota: full professional course fees'],a:['கல்வி, விடுதி, போக்குவரத்துக் கட்டணம் முழுவதும்','All tuition, hostel and transport fees'],
+ r:()=>[[p.edu=='c'||kidCol(),'கல்லூரி மாணவர்','College student'],[h('govt')||(kidCol()?null:false),'6–12 வகுப்பு அரசுப் பள்ளி','Classes 6–12 in a government school'],R.ask('7.5% ஒதுக்கீட்டில் பொறியியல், மருத்துவம் போன்ற சேர்க்கை','Admitted under the 7.5% quota to engineering, medicine or similar')],d:['mark','bona','aad'],o:'coll',u:HED,s:HED,src:'a'},
+{id:'tfw',g:'S',n:['அரசுக் கல்லூரிக் கட்டண விலக்கும் பேருந்து அட்டையும்','Government college fee waiver and bus pass'],a:['கல்விக் கட்டணம் இல்லை; இலவசப் பயணம்','No tuition fee; free bus travel'],
+ r:()=>[[inCol(),'கல்லூரி அல்லது பாலிடெக்னிக் மாணவர்','College or polytechnic student'],R.ask('அரசு கலை, அறிவியல் அல்லது பாலிடெக்னிக் கல்லூரி (உதவிபெறும் கல்லூரியில் இளநிலை)','Govt arts, science or polytechnic college (UG in aided colleges)')],d:['bona','photo','aad'],o:'coll',u:HED,s:HED,src:'a'},
+{id:'iti',g:'S',n:['அரசு ஐ.டி.ஐ. பயிற்சியாளர் உதவி','Government ITI trainee support'],a:['மாதம் ₹750, இலவசப் பயிற்சி, சீருடை, மிதிவண்டி','₹750 a month, free training, uniform and bicycle'],
+ r:()=>[[inCol()||(h('job')?null:false),'ஐ.டி.ஐ.யில் படிப்பவர் அல்லது சேர விரும்புபவர்','Studying in an ITI, or wants to join'],R.ask('அரசு அல்லது உதவிபெறும் ஐ.டி.ஐ.','Government or aided ITI')],d:['mark','aad','bank','photo'],o:'coll',u:LAB,s:LAB,src:'a',x:['தகுதியுள்ளோருக்குப் புதுமைப் பெண் / தமிழ்ப் புதல்வன் ₹1,000 கூடுதலாகக் கிடைக்கும்.','Eligible trainees also get ₹1,000 from Pudhumai Penn or Tamil Pudhalvan.']},
+{id:'csss',g:'C',n:['PM-USP கல்லூரி உதவித்தொகை','PM-USP college scholarship'],a:['ஆண்டுக்கு ₹12,000 – ₹20,000','₹12,000 – ₹20,000 a year'],
+ r:()=>[[inCol(),'கல்லூரி மாணவர்','College student'],[inc(250000)===false?null:inc(250000),'குடும்ப வருமானம் ₹4.5 லட்சம் வரை','Family income up to ₹4.5 lakh'],R.ask('12ஆம் வகுப்பில் முதல் 20 சதவீத மாணவர்களில் ஒருவர்; வேறு உதவித்தொகை பெறாதவர்','Among the top 20% in Class 12, with no other scholarship')],d:['mark','inc','bank','aad'],o:'nsp',u:NS,s:'https://www.education.gov.in/node/21262',src:'a'},
+{id:'prag',g:'C',n:['AICTE பிரகதி (மாணவியர்)','AICTE Pragati for girls'],a:['ஆண்டுக்கு ₹50,000','₹50,000 a year'],
+ r:()=>[[h('dcol')||sex('f'),'பெண் மாணவி','Female student'],[p.edu=='c'||h('dcol'),'கல்லூரி மாணவர்','College student'],[inc(250000)===false?null:inc(250000),'குடும்ப வருமானம் ₹8 லட்சம் வரை','Family income up to ₹8 lakh'],R.ask('AICTE அங்கீகரித்த தொழில்நுட்பப் பட்டம் / டிப்ளமோ; முதலாம் ஆண்டு, அல்லது நேரடி இரண்டாம் ஆண்டு','AICTE-approved technical degree or diploma, in the first year or lateral-entry second year'),R.ask('வேறு அரசு உதவித்தொகை பெறாதவர்; குடும்பத்தில் இரு பெண்கள் வரை','No other government scholarship; up to two girls a family')],d:['mark','inc','bank','aad','bona'],o:'nsp',u:NS,s:'https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_F.pdf',src:'a'},
+{id:'saks',g:'C',n:['AICTE சக்ஷம் (மாற்றுத்திறனாளிகள்)','AICTE Saksham for disabled students'],a:['ஆண்டுக்கு ₹50,000','₹50,000 a year'],
+ r:()=>[[dis(40),'40% அல்லது அதற்கு மேல் மாற்றுத்திறன்','Disability of 40% or more'],[p.edu=='c','கல்லூரி மாணவர்','College student'],[inc(250000)===false?null:inc(250000),'குடும்ப வருமானம் ₹8 லட்சம் வரை','Family income up to ₹8 lakh'],R.ask('AICTE அங்கீகரித்த தொழில்நுட்பப் படிப்பு','AICTE-approved technical course')],d:['dis','mark','inc','bank','aad'],o:'nsp',u:NS,s:PRG,src:'b'},
+{id:'swan',g:'C',n:['AICTE ஸ்வநாத் (பெற்றோரை இழந்தோர்)','AICTE Swanath for orphans'],a:['ஆண்டுக்கு ₹50,000','₹50,000 a year'],
+ r:()=>[[h('orphan')||(h('one')?null:false),'பெற்றோரை இழந்தவர் அல்லது கடும் நெருக்கடியில் உள்ள குடும்பம்','Orphan, or family in serious crisis'],[inCol(),'கல்லூரி மாணவர்','College student'],R.ask('AICTE அங்கீகரித்த தொழில்நுட்பப் படிப்பு','AICTE-approved technical course')],d:['death','mark','inc','bank','aad'],o:'nsp',u:NS,s:NSPT,src:'b'},
+{id:'dpms',g:'C',n:['மாற்றுத்திறனாளி மேற்படிப்பு உதவித்தொகை','Post-matric scholarship for disabled students'],a:['கல்விக் கட்டணம் ₹1.4 லட்சம் வரை + பிற உதவிகள்','Tuition fees up to ₹1.4 lakh, plus other support'],
+ r:()=>[[dis(40),'40% அல்லது அதற்கு மேல் மாற்றுத்திறன்','Disability of 40% or more'],[p.edu=='c'||(p.edu=='s'?null:false),'11ஆம் வகுப்பு முதல் முதுநிலை வரை','Class 11 to postgraduate'],R.inc(250000,K250),R.ask('வேறு உதவித்தொகை பெறாதவர்','No other scholarship or stipend')],d:['dis','inc','mark','bank','aad'],o:'nsp',u:NS,s:'https://depwd.gov.in/en/scholarship-post-matric/',src:'a'},
+{id:'schst',g:'S',n:['ஆதிதிராவிடர், பழங்குடியினர் விடுதி','SC / ST hostels'],a:['உணவு, தங்குமிடம் இலவசம்','Free food and stay'],
+ r:()=>[[p.com===''?null:p.com=='sc','ஆதிதிராவிடர் / பழங்குடியினர்','SC or ST'],[p.edu!==''||kidCol(),'4ஆம் வகுப்பு முதல் கல்லூரி வரை','Class 4 to college'],R.inc(250000,K250)],d:['com','inc','bona','photo'],o:'dad',u:ADW,s:ADW,src:'a'},
+{id:'pre',g:'C',n:['SC 9, 10ஆம் வகுப்பு உதவித்தொகை','Pre-matric scholarship for SC, Class 9–10'],a:['ஆண்டுக்கு ₹3,500; விடுதி ₹7,000','₹3,500 a year; ₹7,000 in a hostel'],
+ r:()=>[[p.com===''?null:p.com=='sc','ஆதிதிராவிடர்','SC student'],[p.edu=='s','பள்ளி மாணவர்','School student'],R.inc(250000,K250),R.ask('9 அல்லது 10ஆம் வகுப்பு','Class 9 or 10')],d:['com','inc','bona','bank'],o:'sch',u:ADW,s:ADW,src:'a'},
+{id:'patsc',g:'S',n:['ஆதிதிராவிடர் இலவச வீட்டுமனைப் பட்டா','Free house site for SC / ST'],a:['கிராமம் 3 சென்ட், நகராட்சி 1.5, மாநகராட்சி 1 சென்ட்','3 cents in villages, 1.5 in towns, 1 in cities'],
+ r:()=>[[p.com===''?null:p.com=='sc','ஆதிதிராவிடர் / பழங்குடியினர்','SC or ST'],[inc(96000)===false&&+p.inc<=120000?null:inc(96000),'குடும்ப வருமானம் ₹1 லட்சம் வரை','Family income up to ₹1 lakh'],R.ask('சொந்த வீடோ மனையோ இல்லை','Owns no house or site')],d:['com','inc','rat','aad'],o:'dad',u:ADW,s:ADW,src:'a'},
+{id:'arise',g:'S',n:['CM-ARISE தொழில் மானியம் (தாட்கோ)','CM-ARISE enterprise subsidy (TAHDCO)'],a:['35% மானியம், ₹3.5 லட்சம் வரை','35% subsidy, up to ₹3.5 lakh'],
+ r:()=>[[p.com===''?null:p.com=='sc','ஆதிதிராவிடர் / பழங்குடியினர்','SC or ST'],R.tag('biz'),R.age(18,55),[inc(250000)===false?null:inc(250000),'குடும்ப வருமானம் ₹3 லட்சம் வரை','Family income up to ₹3 lakh']],d:['com','inc','aad','bank','plan'],o:'dad',u:ADW,s:ADW,src:'a'},
+{id:'bchst',g:'S',n:['BC / MBC விடுதி','BC / MBC hostels'],a:['உணவு, தங்குமிடம் இலவசம்','Free food and stay'],
+ r:()=>[[p.com===''?null:p.com=='bc','BC / MBC / DNC','BC, MBC or DNC'],[p.edu!==''||kidCol(),'4ஆம் வகுப்பு முதல் கல்லூரி வரை','Class 4 to college'],[p.inc=='250000'?null:inc(120000),'குடும்ப வருமானம் ₹2 லட்சம் வரை','Family income up to ₹2 lakh']],d:['com','inc','bona','photo'],o:'dbc',u:BCW,s:BCW,src:'a'},
+{id:'patbc',g:'S',n:['BC / MBC வீட்டுமனைப் பட்டா','House site for BC / MBC'],a:['இலவச வீட்டுமனை','Free house site'],
+ r:()=>[[p.com===''?null:p.com=='bc','BC / MBC / DNC','BC, MBC or DNC'],[inc(96000)===false&&+p.inc<=120000?null:inc(96000),'குடும்ப வருமானம் ₹1 லட்சம் வரை','Family income up to ₹1 lakh'],R.ask('சொந்த வீடோ மனையோ இல்லை','Owns no house or site')],d:['com','inc','rat','aad'],o:'dbc',u:BCW,s:BCW,src:'a'},
+{id:'tab',g:'S',n:['டாப்செட்கோ கடன் (BC / MBC)','TABCEDCO loan for BC / MBC'],a:['₹25 லட்சம் வரை, 7 – 8% வட்டி','Up to ₹25 lakh at 7 – 8%'],
+ r:()=>[[p.com===''?null:p.com=='bc','BC / MBC / DNC','BC, MBC or DNC'],R.tag('biz'),R.age(18,60),[inc(250000)===false?null:inc(250000),'குடும்ப வருமானம் ₹5 லட்சம் வரை','Family income up to ₹5 lakh']],d:['com','inc','aad','rat','plan'],o:'dbc',u:BCW,s:BCW,src:'a',x:['இது கடன்; திருப்பிச் செலுத்த வேண்டும்.','This is a loan and must be repaid.']},
+{id:'tam',g:'S',n:['டாம்கோ கடன் (சிறுபான்மையினர்)','TAMCO loan for minorities'],a:['₹20 – 30 லட்சம் வரை, 6 – 8% வட்டி','Up to ₹20 – 30 lakh at 6 – 8%'],
+ r:()=>[R.tag('mino'),R.tag('biz'),R.age(18,60),[inc(250000)===false?null:inc(250000),'குடும்ப வருமானம் ₹8 லட்சம் வரை','Family income up to ₹8 lakh']],d:['com','inc','aad','rat','plan'],o:'dbc',u:BCW,s:BCW,src:'a',x:['இது கடன்; திருப்பிச் செலுத்த வேண்டும்.','This is a loan and must be repaid.']},
+{id:'aids',g:'S',n:['இலவச உதவி உபகரணங்கள்','Free aids and appliances'],a:['சக்கர நாற்காலி, மூன்று சக்கர வண்டி, காதொலிக் கருவி, செயற்கை அவயவம் முதலியன','Wheelchair, tricycle, hearing aid, artificial limb and more'],
+ r:()=>[[dis(40),'மாற்றுத்திறனாளி அடையாள அட்டை','Disability ID card'],R.ask('உங்கள் குறைபாட்டுக்கு ஏற்ற உபகரணம் என மருத்துவர் பரிந்துரை','A doctor’s advice that the aid suits your disability')],d:['dis','aad','photo','rat'],o:'dd',u:'https://scd.tn.gov.in/',s:DCC,src:'a'},
+{id:'scoot',g:'S',n:['இணைப்புச் சக்கர பெட்ரோல் ஸ்கூட்டர்','Retrofitted petrol scooter'],a:['ஸ்கூட்டர் இலவசம்','Free scooter'],
+ r:()=>[[dis(40),'மாற்றுத்திறனாளி','Has a disability'],R.age(18),R.ask('கால் பாதிப்பு; மாணவர், பணிபுரிபவர் அல்லது சுயதொழில் செய்பவர்','Leg affected; a student, employee or self-employed')],d:['dis','aad','photo','bona'],o:'dd',u:'https://scd.tn.gov.in/',s:DCC,src:'a'},
+{id:'dmar',g:'S',n:['மாற்றுத்திறனாளி திருமண உதவி','Marriage assistance for disabled persons'],a:['₹25,000 / ₹50,000 + 8 கிராம் தங்கம்','₹25,000 or ₹50,000 + 8 g gold'],
+ r:()=>[[dis(40),'மாற்றுத்திறனாளி','Has a disability'],R.tag('wed'),R.age(18)],d:['dis','inv','aad','birth','mark'],o:'dd',u:'https://scd.tn.gov.in/',s:DCC,src:'a',x:['₹50,000 பட்டம் / டிப்ளமோ பெற்றவருக்கு. இருவரும் மாற்றுத்திறனாளி எனில் தொகை மாறலாம்.','₹50,000 is for degree or diploma holders. The amount may differ if both are disabled.']},
+{id:'dloan',g:'S',n:['மாற்றுத்திறனாளி சுயதொழில் மானியம்','Self-employment subsidy for disabled persons'],a:['₹25,000 அல்லது கடனில் மூன்றில் ஒரு பங்கு','₹25,000 or one-third of the loan'],
+ r:()=>[[dis(40),'மாற்றுத்திறனாளி','Has a disability'],R.tag('biz'),R.age(18)],d:['dis','aad','bank','plan'],o:'dd',u:'https://scd.tn.gov.in/',s:DCC,src:'a'},
+{id:'sanb',g:'S',n:['தூய்மைப் பணியாளர் நல வாரியம்','Cleanliness Workers Welfare Board'],a:['விபத்து ₹5 லட்சம், ஓய்வூதியம் மாதம் ₹1,000, கல்வி உதவி','Accident ₹5 lakh, pension ₹1,000 a month, education aid'],
+ r:()=>[R.tag('san'),R.age(18,60)],d:['aad','rat','bank','photo','work'],o:'dad',u:ADW,s:ADW,src:'a',x:['முதலில் உறுப்பினர் அட்டை பெற வேண்டும்.','You need the board’s membership card first.']},
+{id:'fban',g:'S',n:['மீன்பிடித் தடைக்கால, குறைவுகால நிவாரணம்','Fishing ban and lean period relief'],a:['தலா ₹5,000 (2019 ஆவணம்)','₹5,000 each (2019 document)'],
+ r:()=>[R.tag('fish'),R.age(18,60),R.ask('முழுநேரக் கடல் மீனவர்; கூட்டுறவுச் சங்க உறுப்பினர்','Full-time marine fisher and co-operative member')],d:['aad','rat','bank','work'],o:'fis',u:'https://www.fisheries.tn.gov.in/',s:FIS,src:'a',x:['தற்போதைய தொகையை மீன்வளத் துறையில் கேளுங்கள்.','Ask the Fisheries office for the current amount.']},
+{id:'fbd',g:'S',n:['மீனவர் நல வாரியம்','Fishermen Welfare Board'],a:['விபத்து ₹2 லட்சம், கல்வி ₹1,250 – ₹6,750, மகப்பேறு ₹6,000','Accident ₹2 lakh, education ₹1,250 – ₹6,750, maternity ₹6,000'],
+ r:()=>[R.tag('fish'),R.ask('வாரிய உறுப்பினர்','Member of the board')],d:['aad','rat','bank','photo','work'],o:'fis',u:'https://fisheries.tn.gov.in/WelfareBoard',s:'https://fisheries.tn.gov.in/WelfareBoard',src:'a'},
+{id:'wpen',g:'S',n:['நெசவாளர் முதியோர் ஓய்வூதியம்','Weavers’ old age pension'],a:['மாதம் ₹1,000 (2021 ஆவணம்)','₹1,000 a month (2021 document)'],
+ r:()=>[R.tag('weav'),R.age(60),R.ask('கூட்டுறவுச் சேமிப்புத் திட்டத்தில் சேர்ந்தவர்','Enrolled in the co-operative savings scheme')],d:['aad','rat','bank','work'],o:'htx',u:HHT,s:HHT,src:'a'},
+{id:'wel',g:'S',n:['நெசவாளருக்கு இலவச மின்சாரம்','Free electricity for weavers'],a:['இரு மாதத்துக்கு விசைத்தறி 1,000 யூனிட் வரை; கைத்தறிக்கும் உண்டு','Powerloom up to 1,000 units every two months; handlooms are covered too'],
+ r:()=>[R.tag('weav')],d:['aad','work'],o:'htx',u:HHT,s:'https://financedept.tn.gov.in/en/my-documents/2020/07/14_energy_e_pn_2023_24.pdf',src:'a'},
+{id:'exm',g:'S',n:['முன்னாள் படைவீரர் மாதாந்திர உதவி','Monthly grant for ex-servicemen'],a:['மாதம் ₹4,000','₹4,000 a month'],
+ r:()=>[R.tag('exs'),R.ask('ராணுவ ஓய்வூதியம் பெறாத படைவீரர் அல்லது அவரது மனைவி','Ex-serviceman or widow without a service pension')],d:['aad','bank','photo'],o:'exw',u:EXW,s:EXW,src:'a'},
+{id:'exe',g:'S',n:['படைவீரர் பிள்ளைகள் கல்வி உதவி','Education aid for ex-servicemen’s children'],a:['பள்ளி ₹2,000 – ₹6,000; உயர்கல்வி ₹10,000 – ₹50,000 ஆண்டுக்கு','School ₹2,000 – ₹6,000; college ₹10,000 – ₹50,000 a year'],
+ r:()=>[R.tag('exs'),[p.edu!==''||kidCol()||(h('kids')?null:false),'படிக்கும் பிள்ளை','A child who is studying']],d:['bona','mark','bank','aad'],o:'exw',u:EXW,s:EXW,src:'a'},
+{id:'tmar',g:'S',n:['கோயில் இலவசத் திருமணத் திட்டம்','Temple free marriage scheme'],a:['₹30,000 மதிப்பு சீர்வரிசை + 4 கிராம் தங்கத் தாலி','₹30,000 gift + 4 g gold thali'],
+ r:()=>[R.tag('wed'),[yes(h('poor')||(p.inc!==''&&+p.inc<=72000)),'ஏழ்மையில் உள்ள இணையர்','Couple in poverty'],R.ask('அறநிலையத் துறைக் கோயில் மூலம் தேர்வு','Selected through an HR&CE temple')],d:['aad','rat','inc','birth','photo'],o:'tmp',u:'https://hrce.tn.gov.in/',s:HRC,src:'a'},
+{id:'circ',g:'S',n:['அரசு வேலைத் தேர்வு இலவசப் பயிற்சி','Free coaching for government jobs'],a:['இலவச வகுப்பு, நூலகம், மாதிரித் தேர்வு','Free classes, library and mock tests'],
+ r:()=>[R.tag('job'),R.ask('TNPSC, SSC, வங்கி போன்ற தேர்வுக்குத் தயாராகுபவர்','Preparing for TNPSC, SSC, bank or similar exams')],d:['aad','photo','mark'],o:'emp',u:'https://tnvelaivaaippu.gov.in/',s:LAB,src:'a'},
+{id:'needs',g:'S',n:['புதிய தொழில்முனைவோர் திட்டம் (NEEDS)','NEEDS for first-generation entrepreneurs'],a:['25% மானியம், 3% வட்டிச் சலுகை','25% subsidy and 3% interest subsidy'],
+ r:()=>[R.tag('biz'),[toAge(21),'வயது 21 – 45 (பெண்கள், SC/ST, BC, MBC, சிறுபான்மையினர், மாற்றுத்திறனாளி உள்ளிட்ட சிறப்புப் பிரிவினர் 55 வரை)','Age 21 to 45 (up to 55 for special categories such as women, SC/ST, BC, MBC, minorities and disabled people)'],R.ask('குடும்பத்தில் முதல் தொழில்முனைவோர்; 12ஆம் வகுப்பு அல்லது மேல்','First entrepreneur in the family; Class 12 or above')],d:['mark','aad','rat','plan','photo'],o:'dic',u:'https://www.msmeonline.tn.gov.in/needs/',s:'https://tn.gov.in/rti/msme/msme_e_pn_2024_25.pdf',src:'a',x:['திட்டச் செலவு குறைந்தது ₹10 லட்சம், அதிகபட்சம் ₹5 கோடி. உற்பத்தி, சேவைத் தொழில்களுக்கு மட்டும்; மானியம் போக மீதி கடன்.','Projects of ₹10 lakh to ₹5 crore, in manufacturing or services only. What the subsidy does not cover is a loan.']},
+{id:'mudra',g:'C',n:['பிரதமரின் முத்ரா கடன்','PM Mudra loan'],a:['பிணையின்றி ₹10 லட்சம் வரை','Up to ₹10 lakh without collateral'],
+ r:()=>[[h('biz')||h('vend')||h('art'),'சிறு தொழில் நடத்துபவர் அல்லது தொடங்குபவர்','Runs or wants to start a small business'],R.age(18),R.ask('விவசாயம் அல்லாத தொழில்','Non-farm business')],d:['aad','bank','plan','photo'],o:'bk',u:'https://www.mudra.org.in/',s:'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf',src:'a',x:['இது கடன்; திருப்பிச் செலுத்த வேண்டும். முந்தைய ₹5 – ₹10 லட்சம் கடனை அடைத்தவருக்கு ₹20 லட்சம் வரை.','This is a loan and must be repaid. Up to ₹20 lakh is only for those who have repaid an earlier ₹5–10 lakh Mudra loan.']},
+{id:'goat',g:'S',n:['வெற்றி மகளிர் ஆடு வளர்ப்புத் திட்டம்','Vetri Magalir goat rearing'],a:['5 ஆடு / செம்மறி, 100% மானியம்','5 goats or sheep, 100% subsidy'],shut:['அறிவிக்கப்பட்டது; விண்ணப்பம் தொடங்கியதா எனக் கேளுங்கள்','Announced; ask whether applications are open'],
+ r:()=>[[h('widow')||h('left')||dis(40)||p.sex=='t','கணவரை இழந்தவர், கைவிடப்பட்டவர், திருநர் அல்லது மாற்றுத்திறனாளி','Widow, deserted woman, transgender or disabled person'],R.ask('கிராமப்புறம்; முன்பு இலவச மாடு, ஆடு பெறாதவர்','Rural area; has not had free cattle or goats before')],d:['aad','rat','photo'],o:'vet',u:'https://www.govtschemes.in/tamil-nadu-vetri-magalir-goat-rearing-scheme',s:'https://www.govtschemes.in/tamil-nadu-vetri-magalir-goat-rearing-scheme',src:'b'},
+{id:'jsy',g:'C',n:['ஜனனி சுரக்ஷா: பிரசவ உதவி','Janani Suraksha delivery aid'],a:['கிராமம் ₹700, நகரம் ₹600; மருந்து, உணவு, வாகனம் இலவசம்','₹700 rural, ₹600 urban; free medicine, food and transport'],
+ r:()=>[R.tag('preg'),R.ask('அரசு மருத்துவமனையில் பிரசவம்','Delivery in a government hospital')],d:['aad','bank'],o:'phc',u:HFW,s:HFW,src:'a'},
+{id:'icds',g:'C',n:['அங்கன்வாடி சேவைகள்','Anganwadi services'],a:['சத்து மாவு, சூடான உணவு, முன்பருவக் கல்வி இலவசம்','Free nutrition, hot meals and pre-school'],
+ r:()=>[[h('preg')?true:h('kids')?null:false,'கர்ப்பிணி, பாலூட்டும் தாய் அல்லது 6 வயதுக்குட்பட்ட குழந்தை','Pregnant or nursing mother, or a child under 6']],d:['aad'],o:'awc',u:CH,s:CH,src:'a'},
+{id:'blc',g:'C',n:['நகர்ப்புற வீடு கட்டும் உதவி (PMAY-U)','Urban house-building aid (PMAY-U)'],a:['₹2.1 லட்சம் மானியம் (2024 ஆவணம்)','₹2.1 lakh grant (2024 document)'],
+ r:()=>[R.tag('hut'),R.ask('நகர்ப்புறம்; நிலம் உங்கள் பெயரில்; வேறு வீடு இல்லை','Urban area; land in your name; no other house')],d:['aad','rat','bank','land','inc'],o:'uhb',u:UHB,s:UHB,src:'a'},
+{id:'pmfby',g:'C',n:['பிரதமரின் பயிர்க் காப்பீடு','PMFBY crop insurance'],a:['குறைந்த கட்டணத்தில் பயிர் இழப்பீடு','Low-cost cover for crop loss'],
+ r:()=>[R.tag('farm'),R.ask('அறிவிக்கப்பட்ட பயிர், மாவட்டம்; கடைசித் தேதிக்குள்','Notified crop and district, before the last date')],d:['aad','bank','land'],o:'agr',u:'https://pmfby.gov.in/',s:AGR,src:'a'},
+{id:'drip',g:'S',n:['சொட்டுநீர், தெளிப்புநீர்ப் பாசனம்','Drip and sprinkler irrigation'],a:['சிறு விவசாயிக்கு 100%, மற்றவருக்கு 75% மானியம்','100% subsidy for small farmers, 75% for others'],
+ r:()=>[R.tag('farm'),R.ask('நீர் ஆதாரம் உண்டு','Has a water source')],d:['aad','land','bank','photo'],o:'agr',u:AGR,s:AGR,src:'a'},
+{id:'solar',g:'S',n:['முதலமைச்சரின் சூரிய சக்தி பம்புசெட்','CM’s solar pumpsets'],a:['70% மானியம்; SC/ST சிறு விவசாயிக்கு 90%','70% subsidy; 90% for SC/ST small farmers'],
+ r:()=>[R.tag('farm'),R.ask('பம்புசெட்டுக்கு மின் இணைப்பு இல்லை','No electric connection for the pump')],d:['aad','land','bank','photo'],o:'agr',u:AGR,s:AGR,src:'a'},
+{id:'tgs',g:'S',n:['திருநர் சுயதொழில், உயர்கல்வி உதவி','Transgender business and education aid'],a:['தொழிலுக்கு ₹50,000 வரை; உயர்கல்விக் கட்டணம்','Up to ₹50,000 for business; college fees'],
+ r:()=>[[sex('t'),'திருநர்','Transgender person'],R.ask('திருநர் நல வாரிய அடையாள அட்டை','Transgender Welfare Board ID')],d:['aad','bank','plan'],o:'dswo',u:CH,s:CH,src:'a'},
+{id:'sym',g:'C',n:['PM-SYM தொழிலாளர் ஓய்வூதியம்','PM-SYM workers’ pension'],a:['60 வயதுக்குப் பின் மாதம் ₹3,000; உங்கள் சந்தாவுக்கு இணையாக அரசும் செலுத்தும்','₹3,000 a month after 60; the government matches what you pay in'],
+ r:()=>[[['con','unorg','vend','art','lab','san'].some(h),'அமைப்புசாராத் தொழிலாளி','Informal worker'],R.age(18,40),R.ask('மாத வருமானம் ₹15,000 வரை; EPF, ESI, NPS, வருமான வரி இல்லை','Earns up to ₹15,000 a month; no EPF, ESI, NPS or income tax')],d:['aad','bank'],o:'pmk',u:'https://maandhan.in/',s:'https://labour.gov.in/brief-pm-sym',src:'a'}
+];
+
+/* ---------- match ---------- */
+function match(){
+ const out={yes:[],ask:[],shut:[],no:[]};
+ for(const s of S){const c=s.r(),bad=c.find(x=>x[0]===false);
+  if(bad)out.no.push([s,bad]);else out[s.shut?'shut':c.some(x=>x[0]===null)?'ask':'yes'].push([s,c]);}
+ const far=([x,c])=>c.filter(y=>y[0]===null).length+(['pmsby','pmjjby','apy','sym','ssy','elec'].includes(x.id)?3:0);   // surest first, pay-in schemes last
+ out.ask.sort((x,y)=>far(x)-far(y));
+ return out;
+}
+
+/* ---------- read free text ---------- */
+const HAS=[
+ ['widow',/விதவை|கைம்பெண்|கணவ(ர்|ரும்|ரை|ன்|னை)\s*(இறந்|இல்லை|இல்லாத|இழந்|உயிருடன் இல்லை|காலமா)|widow|husband (died|passed|is dead|expired)|lost my husband/i],
+ ['left',/கைவிட்ட.{0,6}கணவர்|கணவர்.{0,12}(கைவிட்|விட்டுச்|பிரிந்)|கணவரால்|விவாகரத்து|divorc|desert|husband left/i],
+ ['orphan',/(பெற்றோர்|தாய்,? ?தந்தை|அப்பா,? ?அம்மா|அம்மா,? ?அப்பா)(யர்|யரும்|வும்|யும்)? ?(இருவரும்)? ?(இல்லை|இல்லாத|இறந்|இழந்|உயிருடன் இல்லை)|பெற்றோரை இழ|அனாதை|orphan|(lost|no) (both )?(my )?parents|parents (died|are dead|passed)/i],
+ ['kids',/தம்பி|தங்கை|குழந்தை|மகன்|மகள்|பிள்ளை|sibling|brother|sister|child|kids?\b|\bson\b|daughter/i],
+ ['preg',/கர்ப்ப|pregnan/i],
+ ['first',/முதல் ?(தலைமுறை)? ?பட்டதாரி|முதல் தலைமுறை|first.?(generation|gen|graduate|degree)/i],
+ ['govt',/அரசு ?ப? ?பள்ளி|அரசுப் பள்ளி|தமிழ் ?வழி|gov(ernmen)?t\.? (aided )?school/i],
+ ['farm',/விவசாயி(?!கள் சங்க)|farmer/i],['lab',/விவசாயக்? ?கூலி|விவசாயத் ?தொழிலாளி|farm (labou?r|worker)|landless/i],
+ ['job',/வேலை ?(இல்லை|இல்லாம|இல்லாத|தேடு|யில்லா)|வேலையற்ற|unemploy|no job|jobless|looking for (work|a job)/i],
+ ['biz',/தொழில் ?(தொடங்க|ஆரம்பி)|start (a|my) (business|shop)/i],
+ ['poor',/ஆதரவற்ற|ஆதரவு இல்லை|வருமான(ம்|மே|மும்)\s*இல்லை|no income|no support|destitute/i],
+ ['ill',/(அப்பா|அம்மா|தந்தை|தாய்).{0,18}(நோய்|சிறை|படுக்கை)|(father|mother|parent).{0,20}(ill\b|sick|prison|jail|cancer)/i],
+ ['con',/கட்டட ?வேலை|கட்டிட|கட்டுமான|கொத்தனார்|சித்தாள்|construction|mason/i],
+ ['unorg',/ஓட்டுநர்|ஆட்டோ|தையல்|வீட்டு ?வேலை|சலவை|driver|tailor|domestic work|house ?maid/i],
+ ['vend',/சாலையோர|தள்ளுவண்டி|தெருவோர|street vendor|pushcart/i],
+ ['art',/தச்சர்|கொல்லர்|குயவர்|முடி ?திருத்த|கைவினை|carpenter|blacksmith|potter|barber|artisan/i],
+ ['fish',/மீனவ|மீன்பிடி|fisher(man|men|woman|women)|fishing family/i],
+ ['nrt',/வெளிநாட்ட|வெளிநாடு|துபாய|சவூ?தி|abroad|overseas|gulf|dubai/i],
+ ['ref',/இலங்கைத்? ?தமிழர்|அகதி|மறுவாழ்வு முகாம்|sri ?lankan|refugee/i],
+ ['weav',/நெசவு|நெசவாள|weaver/i],
+ ['san',/தூய்மைப் ?பணி|துப்புரவு|sanitation worker/i],
+ ['exs',/முன்னாள் (படை|ராணுவ|இராணுவ)|ex-?service ?m[ae]n/i],
+ ['hut',/குடிசை|மண் வீடு|ஓலை வீடு|\bhut\b|mud house/i],
+ ['nogas',/(கேஸ்|எரிவாயு|சிலிண்டர்)\S* ?(இணைப்பு)? ?இல்லை|no (gas|lpg)/i],
+ ['gone',/(அப்பா|அம்மா|தந்தை|தாய்)\S* (வீட்டில் ?இல்லை|(எங்களை |வீட்டை )?விட்டு ?(விட்டு|ப் ?போ|ச் ?சென்ற)|கைவிட்ட)|(father|mother) (left|abandoned|is not at home)/i],
+ ['unable',/குடிப் ?பழக்க|குடிகார|குடிக்கு அடிமை|alcohol|drunk|addict/i],
+ ['wed',/திருமணம் ?(நடக்க|செய்ய|வைத்)|(wedding|getting married)/i]
+];
+function read(s){
+ const q=blank(),t=s.replace(/,(?=\d)/g,'');let m;
+ for(const[k,re]of HAS)if(re.test(t))q.t.push(k);
+ const add=k=>q.t.includes(k)||q.t.push(k);
+ if(!q.t.includes('orphan')&&/(அப்பா|அம்மா|தந்தை|தாய்)(வை|யை)? ?(இல்லை|இல்லாத|இறந்|இழந்)|(father|mother) (died|is dead|passed|is no more)|lost my (father|mother)/i.test(t))add('one');
+ if(q.t.includes('lab'))q.t=q.t.filter(k=>k!='farm');
+ if(/பெண் ?குழந்தை|girl child|baby girl/i.test(t))add('girl');
+ if((m=t.match(/(\d{1,3}) ?(வயது|வயசு|years?|yrs?)/i)||t.match(/(?:வயது|வயசு|\bage\b|aged)\D{0,6}(\d{1,3})/i)))if(+m[1]<=110)q.age=m[1];
+ const u=t.replace(/(பெண்|ஆண்) ?குழந்தை\S*/g,'').replace(/girl child|baby girl/gi,'');
+ q.sex=/திருநங்கை|திருநம்பி|திருநர்|transgender/i.test(u)?'t':q.t.some(k=>/^(widow|left|preg)$/.test(k))||/மாணவி|பெண்|\b(woman|girl|female)\b/i.test(u)?'f':/மாணவன்|ஆண்(?!டு)|\b(man|boy|male)\b/i.test(u)?'m':'';
+ q.edu=/கல்லூரி|டிப்ளமோ|பொறியியல்|ஐடிஐ|college|diploma|engineering|\biti\b/i.test(t)?'c':/வகுப்பு ?(படி|பயி)|பள்ளியில் படி(க்கி|த்துக் ?கொ)|school student|in school/i.test(t)?'s':'';
+ const own=/மாணவ[ிர]|மாணவன்|படிக்கிறேன்|படித்து ?வருகிறேன்|\b(i am|i'm|i) (a |an )?(\d+ years? old )?(student|girl in college|study)/i.test(t);
+ for(const x of t.split(/[.!?\n;]/))if(!own&&/கல்லூரி|college/i.test(x)){
+  if(/மகள்|தங்கை|பெண் ?குழந்தை|மூத்த பெண்|daughter|sister/i.test(x)){add('dcol');q.edu=''}
+  if(/மகன்|தம்பி|ஆண் ?குழந்தை|\bson\b|brother/i.test(x)){add('scol');q.edu=''}}
+ if(q.t.includes('dcol'))q.t=q.t.filter(k=>k!='girl');
+ if(/மாற்றுத் ?திறனாளி|ஊனமுற்ற|பார்வையற்ற|disab|handicap|blind|deaf/i.test(t)){m=t.match(/(\d{2,3}) ?(%|சதவீ|விழுக்|percent)/i);const n=m?+m[1]:40;q.dis=n>=80?'80':n>=75?'75':n>=40?'40':''}
+ if(/ஆதிதிராவிட|பழங்குடி|\bSC\b|\bST\b/.test(t))q.com='sc';else if(/பிற்படுத்தப்பட்ட|\b(BC|MBC|DNC)\b/.test(t))q.com='bc';
+ if(m=t.match(/(வருமானம்|சம்பளம்|income|salary)\D{0,22}?([\d.]+) ?(லட்ச|lakh|ஆயிர|thousand)?/i)){
+  let n=+m[2]*(/லட்ச|lakh/i.test(m[3]||'')?1e5:/ஆயிர|thou/i.test(m[3]||'')?1000:1);
+  if(/மாத ?(வருமான|சம்பள)|மாதம்|month/i.test(t))n*=12;
+  if(n>0)q.inc=OPT.inc.slice(1).find(o=>n<=+o[0])?.[0]||'9999999';
+ }
+ return q;
+}
+
+/* ---------- examples ---------- */
+const EG=[
+ [['பெற்றோரை இழந்த மாணவி','Student who lost her parents'],{age:'18',sex:'f',inc:'72000',com:'',edu:'c',dis:'',t:['orphan','kids','first','govt']},['எனக்கு 18 வயது. பெற்றோர் இல்லை. கல்லூரியில் படிக்கும் மாணவி. அரசுப் பள்ளியில் படித்தேன். குடும்பத்தில் முதல் பட்டதாரி. தம்பி, தங்கையை நான்தான் பார்த்துக்கொள்கிறேன். ஆண்டு வருமானம் 60000.','I am an 18 years old girl in college. I lost both my parents. I studied in a government school and will be the first graduate. I look after my younger brother and sister. Income is 60000 a year.']],
+ [['கணவரை இழந்த தாய்','Widowed mother'],{age:'34',sex:'f',inc:'72000',com:'',edu:'',dis:'',t:['widow','kids','girl','poor']},['நான் கணவரை இழந்தவள், 34 வயது. ஒரு பெண் குழந்தை உண்டு. வருமானம் இல்லை.','I am a widow, 34 years old, with a girl child and no income.']],
+ [['மாற்றுத்திறனாளி','Person with a disability'],{age:'27',sex:'m',inc:'',com:'',edu:'',dis:'75',t:['job']},['நான் 75% மாற்றுத்திறனாளி, ஆண், 27 வயது. வேலை இல்லை.','I am a man, 27 years old, with 75% disability and no job.']],
+ [['முதியவர்','Older person'],{age:'71',sex:'m',inc:'72000',com:'',edu:'',dis:'',t:['lab','poor']},['எனக்கு 71 வயது. விவசாயக் கூலி வேலை செய்தேன். இப்போது ஆதரவு இல்லை.','I am a man, 71 years old, was a farm labourer and have no support now.']]
+];
+let eg=0;
+
+/* ---------- full list (list.json, one record per line) ---------- */
+const DEP={"S": {"n": ["சமூக நலம், குழந்தைகள்", "Social welfare and children"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/swwe_e_cc_2024_25.pdf", "y": "2024-25"}, "R": {"n": ["வருவாய், பேரிடர் நிவாரணம்", "Revenue and relief"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/revenue_e_pn_2024_25.Pdf", "y": "2024-25"}, "K": {"n": ["பள்ளிக் கல்வி", "Schools"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/schedu_e_pn_2025_26.pdf", "y": "2025-26"}, "V": {"n": ["உயர்கல்வி", "Higher education"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/hedu_e_pn_2025_26.pdf", "y": "2025-26"}, "U": {"n": ["மத்திய அரசு: கல்வி", "Central: education"], "u": "https://www.dbtbharat.gov.in/central-scheme/list", "y": ""}, "O": {"n": ["ரேஷன், உணவு", "Ration and food"], "u": "https://kygcms.tn.gov.in/cms_migrated/document/docfiles/foodcp_e_pn_2024_25.pdf", "y": "2024-25"}, "G": {"n": ["மருத்துவம்", "Health"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/hfw_e_pn_2024_25.pdf", "y": "2024-25"}, "D": {"n": ["மாற்றுத்திறனாளிகள் நலம்", "Disability"], "u": "https://scd.tn.gov.in/pdf/wda_e_cc_2023_24.pdf", "y": "2023-24"}, "A": {"n": ["ஆதிதிராவிடர், பழங்குடியினர் நலம்", "SC / ST welfare"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/adtw_e_cc_2024_25.pdf", "y": "2024-25"}, "B": {"n": ["BC, MBC, சிறுபான்மையினர் நலம்", "BC, MBC and minorities"], "u": "https://www.bcw.tn.gov.in/files/9--CITIZEN%20CHART-BC-MBC-2026-27--E.pdf", "y": "2026-27"}, "J": {"n": ["மத்திய அரசு: சமூக நீதி", "Central: social justice"], "u": "https://www.dbtbharat.gov.in/central-scheme/list", "y": ""}, "W": {"n": ["தொழிலாளர் நலம்", "Labour"], "u": "https://labour.tn.gov.in/pdf/policy_note_lwsd_e_pn_2025_26.pdf", "y": "2025-26"}, "Q": {"n": ["திறன் மேம்பாடு", "Skill development"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/spi_e_pn_2024_25.pdf", "y": "2024-25"}, "Y": {"n": ["மத்திய அரசு: வேலை, வீடு, உணவு", "Central: jobs, homes and food"], "u": "https://www.dbtbharat.gov.in/central-scheme/list", "y": ""}, "F": {"n": ["வேளாண்மை", "Farming"], "u": "https://kygcms.tn.gov.in/cms_migrated/document/docfiles/agri_e_cc_2023_24.pdf", "y": "2023-24"}, "C": {"n": ["கால்நடை பராமரிப்பு", "Animal husbandry"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/ah_e_pn_2024_25.pdf", "y": "2024-25"}, "M": {"n": ["மீனவர் நலம்", "Fishing families"], "u": "https://fisheries.tn.gov.in/WelfareBoard", "y": ""}, "H": {"n": ["கைத்தறி, நெசவு", "Weavers"], "u": "https://kygcms.tn.gov.in/cms_migrated/document/docfiles/hhtk_e_cc_2021_22.pdf", "y": "2021"}, "I": {"n": ["அறநிலையத் துறை", "Temples (HR&CE)"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/hrce_e_pn_2024_25.pdf", "y": "2024-25"}, "N": {"n": ["நகர்ப்புற வீட்டுவசதி", "Urban housing"], "u": "https://kygcms.tn.gov.in/cms_migrated/document/docfiles/tnuhdb_e_pn_2024_25.pdf", "y": "2024-25"}, "E": {"n": ["சிறு தொழில்", "Small business"], "u": "https://www.msmetamilnadu.tn.gov.in/pdf/citi-english.pdf", "y": "2021-22"}, "T": {"n": ["தமிழ் வளர்ச்சி", "Tamil development"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/tamildev_e_pn_2024_25.pdf", "y": "2024-25"}, "L": {"n": ["நாட்டுப்புறக் கலைஞர்", "Folk artistes"], "u": "https://tn.gov.in/rti/rti_tamil/proactive/inftour/handbook_folkartistboard.pdf", "y": "2009?"}, "P": {"n": ["விளையாட்டு", "Sports"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/ywsd_e_pn_2024_25.Pdf", "y": "2024-25"}, "X": {"n": ["முன்னாள் படைவீரர் நலம்", "Ex-servicemen"], "u": "https://exwel.tn.gov.in/index/allschemes.php", "y": ""}, "g": {"n": ["புதிய அறிவிப்புகள் 2026: உறுதிசெய்யவும்", "New in 2026: please confirm"], "u": "", "y": ""}, "e": {"n": ["மின்சாரம்", "Electricity"], "u": "https://tnerc.tn.gov.in/Orders/files/TO-Order%20No%20270320251635.pdf", "y": "2025"}, "b": {"n": ["போக்குவரத்து", "Transport"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/transport_e_pn_2025_26.pdf", "y": "2025-26"}, "l": {"n": ["சட்ட உதவி", "Legal aid"], "u": "https://tamilnadu.nalsa.gov.in/?p=6549", "y": ""}, "w": {"n": ["வனத்துறை", "Forests"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/forest_e_cc_2019_20.pdf", "y": "2019-20"}, "h": {"n": ["கதர், கைவினை, பட்டு வளர்ச்சி", "Khadi, crafts and silk"], "u": "https://cms.tn.gov.in/cms_migrated/document/docfiles/kvib_e_cc_2021_22.pdf", "y": ""}, "n": {"n": ["அயலகத் தமிழர் நலம்", "Tamils living elsewhere"], "u": "https://kygcms.tn.gov.in/cms_migrated/document/press_release/pr180524_e_680.pdf", "y": "2024"}, "r": {"n": ["இலங்கைத் தமிழர் முகாம்கள்", "Sri Lankan Tamil camps"], "u": "https://kygcms.tn.gov.in/cms_migrated/document/docfiles/public_rehab_e_pn_2024_25.pdf", "y": "2024-25"}, "Z": {"n": ["மேலும் சில: உறுதிசெய்யவும்", "More: please confirm"], "u": "", "y": ""}};
+let ALL=[],q='',dep='',lim=20,failed=false;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FITS={dis:()=>dis(40),sc:()=>p.com=='sc',bc:()=>p.com=='bc',stu:()=>p.edu!==''||kidCol(),sch:()=>p.edu=='s',col:()=>inCol(),f:()=>p.sex=='f',t:()=>p.sex=='t',old:()=>age(60)===true,any:()=>false};
+const fits=r=>r.t.split('+').every(k=>FITS[k]?FITS[k]():h(k));
+const item=r=>{const d=DEP[r.k];return`<li class="item"><b>${esc(T(r.n))}</b><p>${esc(T(r.b))}</p><small>${T(d.n)} · <a href="${esc(r.u||d.u)}" target="_blank" rel="noopener">${r.w?(L?'Other website':'பிற இணையதளம்'):(L?'Government source':'அரசு ஆவணம்')+(d.y?' '+d.y:'')}</a>${r.w?(L?' · please confirm':' · உறுதிசெய்யவும்'):''}</small></li>`};
+function drawDir(){
+ $('dep').innerHTML=`<option value="">${L?'All departments':'அனைத்துத் துறைகளும்'}</option>`+Object.entries(DEP).map(([k,d])=>`<option value="${k}">${T(d.n)}</option>`).join('');
+ $('dep').value=dep;$('q').value=q;rowsDraw();
+}
+function rowsDraw(){
+ const w=q.toLowerCase().split(/\s+/).filter(Boolean);
+ const m=ALL.filter(r=>(!dep||r.k==dep)&&w.every(x=>(r.n.join(' ')+' '+r.b.join(' ')+' '+DEP[r.k].n.join(' ')).toLowerCase().includes(x)));
+ $('cnt').textContent=failed?(L?'The full list could not be loaded. Please reload the page.':'முழுப் பட்டியலை ஏற்ற முடியவில்லை. பக்கத்தை மீண்டும் திறக்கவும்.'):(L?`${m.length} schemes`:`${m.length} திட்டங்கள்`);
+ $('rows').innerHTML=m.slice(0,lim).map(item).join('');
+ $('moreb').hidden=m.length<=lim;$('moreb').textContent=L?'Show more':'மேலும் காட்டு';
+}
+
+/* ---------- draw ---------- */
+function drawForm(){
+ document.documentElement.lang=L?'en':'ta';
+ document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.ta??=e.textContent;e.textContent=L?e.dataset.en:e.dataset.ta});
+ $('lang').textContent=L?'தமிழ்':'English';
+ for(const k in OPT)$(k).innerHTML=OPT[k].map(o=>`<option value="${o[0]}">${o[L+1]}</option>`).join('');
+ $('tags').innerHTML=TAGS.map(([g,ts])=>`<fieldset><legend>${T(g)}</legend><div class="chips">${ts.map(([k,...n])=>`<button type="button" id="t-${k}" data-t="${k}">${T(n)}</button>`).join('')}</div></fieldset>`).join('');
+ $('eg').innerHTML=EG.map((e,i)=>`<button type="button" class="quiet" id="eg-${i}" data-e="${i}">${T(e[0])}</button>`).join('');
+ drawDir();sync();
+}
+function sync(){
+ for(const k of['age','sex','inc','com','edu','dis'])$(k).value=p[k];
+ $('text').value=text;
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',h(b.dataset.t)));
+ $('heard').textContent=heard===null?'':heard?(L?'Filled in below. Please check and correct it.':'கீழே நிரப்பியுள்ளோம். சரிபார்த்துத் திருத்துங்கள்.'):(L?'We could not pick out any details. Please tap the options below.':'விவரங்களைப் புரிந்துகொள்ள முடியவில்லை. கீழே உள்ளவற்றைத் தேர்வு செய்யுங்கள்.');
+ results();
+}
+const GOV={S:['தமிழ்நாடு அரசு','Tamil Nadu'],C:['மத்திய அரசு','Central']};
+const SRC={a:['அரசு ஆவணம் / இணையதளம்','Government document or website'],b:['செய்தி அல்லது பிற இணையதளம்; உறுதிசெய்யவும்','News or other website; please confirm'],c:['இன்னும் சரிபார்க்கப்படவில்லை; உறுதிசெய்யவும்','Not yet checked; please confirm']};
+const card=([s,c])=>`<article><div class="row"><span class="gov ${s.g}">${T(GOV[s.g])}</span>${s.shut?`<span class="gov shut">${T(s.shut)}</span>`:''}</div><h3>${T(s.n)}</h3><p class="amt">${T(s.a)}</p><ul class="cond">${c.map(x=>`<li class="${x[0]?'':'ask'}">${x[L+1]}</li>`).join('')}</ul><details><summary>${L?'How to apply':'விண்ணப்பிப்பது எப்படி'}</summary><p><b>${L?'Where: ':'எங்கே: '}</b>${T(O[s.o])}</p>${s.x?`<p>${T(s.x)}</p>`:''}${s.d.length?`<p><b>${L?'Papers usually asked for':'வழக்கமாகக் கேட்கும் ஆவணங்கள்'}</b></p><ul>${s.d.map(d=>`<li>${T(D[d])}</li>`).join('')}</ul>`:''}<p>${s.u!==s.s?`<a href="${s.u}" target="_blank" rel="noopener">${L?'Go to website':'இணையதளம்'}</a><br>`:''}<a href="${s.s}" target="_blank" rel="noopener">${L?'Source':'தகவல் மூலம்'}</a> <small>${T(SRC[s.src])}</small></p></details></article>`;
+let last;
+function results(){
+ const any=p.age!==''||p.sex||p.edu||p.dis||p.t.length;
+ const m=last=any?match():{yes:[],ask:[],shut:[],no:[]},n=m.yes.length+m.ask.length;
+ $('jump').textContent=any?(L?`See ${n} schemes`:`${n} திட்டங்களைப் பார்க்க`):(L?'Results':'முடிவுகள்');
+ if(!any){$('res').innerHTML=`<h2>${L?'Tell us about yourself to begin':'தொடங்க உங்கள் விவரத்தைச் சொல்லுங்கள்'}</h2><p>${L?`Write a few words or tap an option. We will check ${S.length} schemes.`:`சில வரிகள் எழுதுங்கள் அல்லது ஒன்றைத் தேர்வு செய்யுங்கள். ${S.length} திட்டங்களில் தேடுவோம்.`}</p>`;return}
+ const cnt={};[...m.yes,...m.ask].forEach(([s])=>s.d.forEach(d=>cnt[d]=(cnt[d]||0)+1));
+ const docs=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+ const sec=(k,ta,en,sub)=>m[k].length?`<div class="group"><h2>${L?en:ta} (${m[k].length})</h2>${sub?`<p class="dim">${T(sub)}</p>`:''}</div>${m[k].slice(0,8).map(card).join('')}${m[k].length>8?`<details class="rest"><summary>${L?`Show ${m[k].length-8} more`:`மேலும் ${m[k].length-8} காட்டு`}</summary><div class="fold">${m[k].slice(8).map(card).join('')}</div></details>`:''}`:'';
+ $('res').innerHTML=(minor()&&['orphan','gone','unable','ill','one'].some(h)?`<div id="care"><h2>${L?'Child help: 1098':'குழந்தைகள் உதவி எண்: 1098'}</h2><p>${L?'If a child is alone, unsafe, or being hurt, call 1098 now. It is free and open day and night. The District Child Protection Unit can also help with care, not only money.':'குழந்தை தனியாகவோ, ஆபத்திலோ, துன்புறுத்தப்பட்டோ இருந்தால் உடனே 1098-ஐ அழையுங்கள். இலவசம்; இரவும் பகலும் செயல்படும். பண உதவி மட்டுமல்ல, பராமரிப்புக்கும் மாவட்டக் குழந்தைகள் பாதுகாப்பு அலகு உதவும்.'}</p></div>`:'')+`<div class="head"><h2 style="font-size:30px">${L?`${n} schemes to look at`:`பார்க்க வேண்டிய திட்டங்கள்: ${n}`}</h2><button type="button" class="quiet" id="copy">${L?'Copy list to share':'பகிர நகலெடு'}</button></div>`
+ +sec('yes','பொருந்துகின்றன','Looks like a match')
+ +sec('ask','பொருந்தலாம்','May match',['? குறியிட்டவற்றைச் சரிபாருங்கள்.','Check the points marked “?”.'])
+ +(()=>{const x=ALL.filter(fits);return x.length?`<details class="also"><summary>${L?`${x.length} more from department lists to ask about`:`துறைப் பட்டியல்களிலிருந்து மேலும் ${x.length}; அலுவலகத்தில் கேளுங்கள்`}</summary><p class="dim">${L?'Picked from your answers. Not every condition is checked.':'உங்கள் பதில்களின்படி தேர்ந்தவை. எல்லா நிபந்தனைகளும் சரிபார்க்கப்படவில்லை.'}</p><ul style="list-style:none;padding:0">${x.map(item).join('')}</ul></details>`:''})()
+ +(docs.length?`<div id="docs"><h2>${L?'Papers to collect':'தயார் செய்ய வேண்டிய ஆவணங்கள்'}</h2><ul>${docs.map(([d,c])=>`<li><label><input type="checkbox" id="d-${d}" data-d="${d}" ${ticks[d]?'checked':''}><span>${T(D[d])} <small>${L?`${c} scheme${c>1?'s':''}`:`${c} திட்டம்`}</small></span></label></li>`).join('')}</ul></div>`:'')
+ +sec('shut','இப்போது விண்ணப்பிக்க முடியாதவை','Not open right now')
+ +`<div id="more"><h2>${L?'Not every scheme is here yet':'எல்லாத் திட்டங்களும் இங்கே இன்னும் இல்லை'}</h2><p>${L?`We check your eligibility for ${S.length} schemes and list ${ALL.length} more below. The central government’s myScheme site lists many more, so look there too.`:`${S.length} திட்டங்களுக்குத் தகுதியைச் சரிபார்க்கிறோம்; மேலும் ${ALL.length} திட்டங்கள் கீழே உள்ளன. மத்திய அரசின் myScheme தளத்தில் இன்னும் பல உள்ளன; அங்கேயும் பாருங்கள்.`}</p><p><a href="https://www.myscheme.gov.in/search/state/Tamil%20Nadu" target="_blank" rel="noopener">${L?'Tamil Nadu schemes on myScheme':'myScheme: தமிழ்நாடு திட்டங்கள்'}</a><br><a href="https://www.myscheme.gov.in/${L?'':'ta'}" target="_blank" rel="noopener">${L?'Check eligibility on myScheme':'myScheme: தகுதியைச் சரிபார்க்க'}</a></p></div>`
+ +`<details><summary>${L?`Why the other ${m.no.length} are not shown`:`மற்ற ${m.no.length} திட்டங்கள் ஏன் காட்டப்படவில்லை`}</summary><ul>${m.no.map(([s,b])=>`<li>${T(s.n)}<br><small>${L?'Needs: ':'தேவை: '}${b[L+1]}</small></li>`).join('')}</ul></details>`;
+}
+
+/* ---------- events ---------- */
+$('f').addEventListener('submit',e=>{e.preventDefault();text=$('text').value;const q=read(text);heard=q.age!==''||!!q.sex||!!q.edu||!!q.dis||q.t.length>0;if(heard)p=q;sync()});
+$('text').addEventListener('input',()=>text=$('text').value);
+for(const k of['age','sex','inc','com','edu','dis'])$(k).addEventListener('input',()=>{p[k]=$(k).value;results()});
+$('tags').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t;p.t=h(k)?p.t.filter(x=>x!=k):[...p.t,k];b.setAttribute('aria-pressed',h(k));results()});
+const load=i=>{eg=i;p={...EG[i][1],t:[...EG[i][1].t]};text=EG[i][2][L];heard=null};
+$('eg').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){load(+b.dataset.e);sync()}});
+$('clear').addEventListener('click',()=>{p=blank();text='';heard=null;ticks={};eg=-1;sync()});
+$('lang').addEventListener('click',()=>{const same=eg>=0&&text===EG[eg][2][L];L=1-L;if(same)text=EG[eg][2][L];drawForm()});
+$('res').addEventListener('change',e=>{if(e.target.dataset.d)ticks[e.target.dataset.d]=e.target.checked});
+$('res').addEventListener('click',async e=>{if(e.target.id!='copy')return;
+ const t=[...last.yes,...last.ask].map(([s])=>`• ${T(s.n)}: ${T(s.a)}\n  ${T(O[s.o])}`).join('\n');
+ try{await navigator.clipboard.writeText(t+'\n\n'+(L?'Please confirm eligibility at the office.':'தகுதியை அலுவலகத்தில் உறுதிசெய்யுங்கள்.'));e.target.textContent=L?'Copied':'நகலெடுக்கப்பட்டது'}catch{e.target.textContent=L?'Could not copy':'நகலெடுக்க முடியவில்லை'}});
+
+$('q').addEventListener('input',()=>{q=$('q').value;lim=20;rowsDraw()});
+$('dep').addEventListener('input',()=>{dep=$('dep').value;lim=20;rowsDraw()});
+$('moreb').addEventListener('click',()=>{lim+=40;rowsDraw()});
+
+/* ---------- kolam: dots with looping lines ---------- */
+{let k='';for(let r=0;r<5;r++)for(let c=0;c<5;c++){const x=40+c*80,y=40+r*80;k+=`<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`;if((r+c)%2==0)k+=`<path d="M${x} ${y-40}Q${x+40} ${y-40} ${x+40} ${y}T${x} ${y+40}Q${x-40} ${y+40} ${x-40} ${y}T${x} ${y-40}"/>`;else k+=`<path d="M${x-40} ${y}Q${x} ${y-34} ${x+40} ${y}Q${x} ${y+34} ${x-40} ${y}"/>`}$('kolam').innerHTML=k}
+
+/* ---------- start ---------- */
+load(0);
+const start=d=>{if(d?.p){({p,text,heard,ticks,L,eg,q='',dep=''}=d)}drawForm()};
+drawForm();
+fetch('list.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{ALL=j;rowsDraw();results()}).catch(()=>{failed=true;rowsDraw()});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({p,text,heard,ticks,L,eg,q,dep}));
+hot?.ready?hot.ready(start):hot?.data&&start(hot.data);
+}
+</script>
+</body>
+</html>
