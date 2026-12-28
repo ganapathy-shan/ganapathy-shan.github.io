@@ -17,6 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;mi
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 a{color:var(--link)}.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#lang{display:inline-flex;gap:2px;padding:4px;background:#fff;border:0;border-radius:99px;white-space:nowrap;flex:none}#lang{min-height:44px;align-items:center}#lang span{padding:6px 10px;border-radius:99px;color:#00424d;font-weight:600;font-size:15px;line-height:1.3}#lang .on{background:#c91f5b;color:#fff}
 </style>
 </head>
 <body>
@@ -26,13 +27,13 @@ header svg{position:absolute;right:-50px;top:-40px;width:min(420px,75vw);opacity
 header .wrap{position:relative;padding-block:18px 30px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;font-size:15px}
 .brand{display:block;font-size:24px;line-height:1.2}
-#lang{background:#fff;color:#005f6e;border:0;border-radius:22px;padding:4px 20px;font-weight:600;flex:none}
+
 header p{max-width:620px;margin-top:10px;font-size:18px}
 </style>
 <header>
 <svg viewBox="0 0 400 400" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true" id="kolam"></svg>
 <div class="wrap">
-<div class="top"><span><b class="brand" data-en="Ungal Urimai">உங்கள் உரிமை</b><span data-en="Independent project. Not a government website.">தனியார் முயற்சி. இது அரசு இணையதளம் அல்ல.</span></span><button id="lang" type="button">English</button></div>
+<div class="top"><span><b class="brand" data-en="Ungal Urimai">உங்கள் உரிமை</b><span data-en="Independent project. Not a government website.">தனியார் முயற்சி. இது அரசு இணையதளம் அல்ல.</span></span><button type="button" id="lang"><span lang="ta">தமிழ்</span><span lang="en">English</span></button></div>
 <h1 data-en="Which schemes are meant for you?">உங்களுக்கான அரசுத் திட்டங்கள் எவை?</h1>
 <p data-en="Tell us your situation. We compare it with Tamil Nadu and central government schemes. What you enter stays on this page.">உங்கள் நிலையைச் சொல்லுங்கள். தமிழ்நாடு, மத்திய அரசுத் திட்டங்களுடன் ஒப்பிட்டுக் காட்டுகிறோம். நீங்கள் தரும் விவரம் இந்தப் பக்கத்தை விட்டு வெளியே போகாது.</p>
 </div>
@@ -576,7 +577,7 @@ function rowsDraw(){
 function drawForm(){
  document.documentElement.lang=L?'en':'ta';
  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.ta??=e.textContent;e.textContent=L?e.dataset.en:e.dataset.ta});
- $('lang').textContent=L?'தமிழ்':'English';
+ $('lang').setAttribute('aria-label',L?'Language: English. Switch to Tamil':'மொழி: தமிழ். ஆங்கிலத்துக்கு மாற்று');[...$('lang').children].forEach((e,i)=>e.className=i==L?'on':'');document.title=L?'Ungal Urimai: welfare schemes in Tamil Nadu':'உங்கள் உரிமை';
  for(const k in OPT)$(k).innerHTML=OPT[k].map(o=>`<option value="${o[0]}">${o[L+1]}</option>`).join('');
  $('tags').innerHTML=TAGS.map(([g,ts])=>`<fieldset><legend>${T(g)}</legend><div class="chips">${ts.map(([k,...n])=>`<button type="button" id="t-${k}" data-t="${k}">${T(n)}</button>`).join('')}</div></fieldset>`).join('');
  $('eg').innerHTML=EG.map((e,i)=>`<button type="button" class="quiet" id="eg-${i}" data-e="${i}">${T(e[0])}</button>`).join('');
@@ -648,7 +649,7 @@ const quiet=()=>{const r0=rec;rec=null;r0?.abort();micMsg='';micDraw()};
 const load=i=>{clearTimeout(timer);quiet();eg=i;p={...EG[i][1],t:[...EG[i][1].t]};text=EG[i][2][L];heard=null;man={};got=read(text)};
 $('eg').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){load(+b.dataset.e);sync()}});
 $('clear').addEventListener('click',()=>{clearTimeout(timer);quiet();p=blank();got=blank();man={};text='';heard=null;ticks={};eg=-1;sync()});
-$('lang').addEventListener('click',()=>{const ex=eg>=0&&text===EG[eg][2][L];L=1-L;if(ex)text=EG[eg][2][L];drawForm()});
+$('lang').addEventListener('click',()=>{const ex=eg>=0&&text===EG[eg][2][L];L=1-L;if(ex)text=EG[eg][2][L];try{localStorage.setItem('lang',L?'en':'ta')}catch{}drawForm()});
 $('res').addEventListener('change',e=>{if(e.target.dataset.d)ticks[e.target.dataset.d]=e.target.checked});
 $('res').addEventListener('click',async e=>{if(e.target.id!='copy')return;
  const t=[...last.yes,...last.ask].map(([s])=>`• ${T(s.n)}: ${T(s.a)}\n  ${T(O[s.o])}`).join('\n');
@@ -662,6 +663,9 @@ $('moreb').addEventListener('click',()=>{lim+=40;rowsDraw()});
 {let k='';for(let r=0;r<5;r++)for(let c=0;c<5;c++){const x=40+c*80,y=40+r*80;k+=`<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`;if((r+c)%2==0)k+=`<path d="M${x} ${y-40}Q${x+40} ${y-40} ${x+40} ${y}T${x} ${y+40}Q${x-40} ${y+40} ${x-40} ${y}T${x} ${y-40}"/>`;else k+=`<path d="M${x-40} ${y}Q${x} ${y-34} ${x+40} ${y}Q${x} ${y+34} ${x-40} ${y}"/>`}$('kolam').innerHTML=k}
 
 /* ---------- start ---------- */
+/* language: ?lang=en in the link, else the last choice, else Tamil */
+let pick=new URLSearchParams(location.search).get('lang');if(!pick)try{pick=localStorage.getItem('lang')}catch{}
+if(pick=='en')L=1;
 const start=d=>{if(d?.man){({p,text,heard,ticks,L,eg,man,got,q='',dep=''}=d)}drawForm()};
 drawForm();
 fetch('list.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{ALL=j;rowsDraw();results()}).catch(()=>{failed=true;rowsDraw()});
